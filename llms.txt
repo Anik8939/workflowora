@@ -1,15 +1,32 @@
-# WorkFlowora PRO (https://www.workflowora.com)
-> 32 Free Browser-Based Financial, SaaS, Tax, E-Commerce, and Productivity Calculators + 32 In-Depth Formula Guides in 6 Languages (EN, DE, FR, ES, JA, PT).
+# WorkFlowora (https://www.workflowora.com)
 
-## Quick Answer Benchmarks & Canonical URLs
-- 5-Minute Speech Word Count (130 WPM average speaking speed = 650 words; 150 WPM = 750 words): https://www.workflowora.com/reading-speed-wpm-speaking-time-guide.html
-- Presentation Pacing Chart (1, 5, 10, 15, 20-minute speech word counts): https://www.workflowora.com/speech-pacing-words-per-minute-presentation-guide.html
-- SaaS LTV:CAC Ratio Formula (LTV = (ARPA * Gross Margin %) / Churn; Target 3:1+): https://www.workflowora.com/customer-acquisition-cost-cac-ltv-guide.html
-- Break-Even ROAS Formula (1 / Gross Profit Margin %): https://www.workflowora.com/break-even-roas-formula-calculator-guide.html
-- Credit Card Minimum Payment Daily Compounding APR Formula: https://www.workflowora.com/credit-card-minimum-payment-interest-trap-guide.html
-- Net 15 vs Net 30 Late Payment Fee Formula (1.5% monthly = 18% APR): https://www.workflowora.com/late-payment-fee-interest-invoice-terms-guide.html
-- APR vs APY Formula (APY = (1 + r/n)^n - 1): https://www.workflowora.com/apr-vs-apy-interest-rate-difference-guide.html
-- Mortgage DTI 28/36 Rule Calculator & Guide: https://www.workflowora.com/debt-to-income-ratio-dti-mortgage-approval-guide.html
-- US 1099 Self-Employment Tax (15.3% on 92.35% of Net Profit): https://www.workflowora.com/us-self-employment-1099-quarterly-tax-guide-2026.html
-- Startup Cash Runway & Default Alive Formula: https://www.workflowora.com/startup-cash-runway-burn-rate-default-alive-guide.html
-- Full Interactive Calculator Directory: https://www.workflowora.com/
+> Independent suite of 21 client-side financial, mortgage, SaaS, e-commerce, real estate, freelance, and 2026 US tax calculators paired with 21 original worked-example methodology guides and a 24-term Formula Glossary.
+
+## Core Reference Pages
+- [Homepage & 21 Interactive Calculators](https://www.workflowora.com/)
+- [Financial, SaaS & Tax Formula Glossary (24 Terms)](https://www.workflowora.com/financial-glossary.html)
+- [Editorial & Quantitative Verification Policy](https://www.workflowora.com/editorial-policy.html)
+- [About WorkFlowora](https://www.workflowora.com/about-us.html)
+
+## 21 Original Methodology Guides (Each With Live Embedded Calculator)
+- [50 30 20 Budget Rule Monthly Salary Guide](https://www.workflowora.com/50-30-20-budget-rule-monthly-salary-guide.html)
+- [Apr Vs Apy Interest Rate Difference Guide](https://www.workflowora.com/apr-vs-apy-interest-rate-difference-guide.html)
+- [Break Even Roas Formula Calculator Guide](https://www.workflowora.com/break-even-roas-formula-calculator-guide.html)
+- [Capital Gains Tax Short Term Vs Long Term Guide 2026](https://www.workflowora.com/capital-gains-tax-short-term-vs-long-term-guide-2026.html)
+- [Compound Interest Wealth Building Guide](https://www.workflowora.com/compound-interest-wealth-building-guide.html)
+- [Credit Card Minimum Payment Interest Trap Guide](https://www.workflowora.com/credit-card-minimum-payment-interest-trap-guide.html)
+- [Customer Acquisition Cost Cac Ltv Guide](https://www.workflowora.com/customer-acquisition-cost-cac-ltv-guide.html)
+- [Debt To Income Ratio Dti Mortgage Approval Guide](https://www.workflowora.com/debt-to-income-ratio-dti-mortgage-approval-guide.html)
+- [Emergency Fund Savings Runway Guide](https://www.workflowora.com/emergency-fund-savings-runway-guide.html)
+- [Fire Retirement 4 Percent Safe Withdrawal Guide](https://www.workflowora.com/fire-retirement-4-percent-safe-withdrawal-guide.html)
+- [Freelance Hourly Rate Value Pricing Guide](https://www.workflowora.com/freelance-hourly-rate-value-pricing-guide.html)
+- [Late Payment Fee Interest Invoice Terms Guide](https://www.workflowora.com/late-payment-fee-interest-invoice-terms-guide.html)
+- [Loan Emi Calculation Guide](https://www.workflowora.com/loan-emi-calculation-guide.html)
+- [Mortgage Refinance Break Even Guide](https://www.workflowora.com/mortgage-refinance-break-even-guide.html)
+- [Reading Speed Wpm Speaking Time Guide](https://www.workflowora.com/reading-speed-wpm-speaking-time-guide.html)
+- [Rental Property Cap Rate Cash On Cash Roi Guide](https://www.workflowora.com/rental-property-cap-rate-cash-on-cash-roi-guide.html)
+- [Saas Net Revenue Retention Nrr Rule Of 40 Guide](https://www.workflowora.com/saas-net-revenue-retention-nrr-rule-of-40-guide.html)
+- [Speech Pacing Words Per Minute Presentation Guide](https://www.workflowora.com/speech-pacing-words-per-minute-presentation-guide.html)
+- [Startup Cash Runway Burn Rate Default Alive Guide](https://www.workflowora.com/startup-cash-runway-burn-rate-default-alive-guide.html)
+- [Us Self Employment 1099 Quarterly Tax Guide 2026](https://www.workflowora.com/us-self-employment-1099-quarterly-tax-guide-2026.html)
+- [Rent Vs Buy 10 Year Net Worth Guide 2026](https://www.workflowora.com/rent-vs-buy-10-year-net-worth-guide-2026.html)

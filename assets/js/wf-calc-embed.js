@@ -1,0 +1,537 @@
+/* WorkFlowora — Shared Live Embedded Calculator Engine for Guide Pages */
+(function () {
+  window.GLOBAL_CURRENCY = window.GLOBAL_CURRENCY || '$';
+  var EMBED_TEMPLATES = {"loan": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-loan\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏦 High Demand</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Loan &amp; Mortgage EMI Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Exact reducing-balance formula: EMI = P × r × (1+r)^n / ((1+r)^n − 1) with extra-principal payoff simulation.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('loan')\" oninput=\"calcRealWorkspace('loan')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"loan-p\">Loan Principal Amount</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"loan-p\" min=\"100\" step=\"1000\" type=\"number\" value=\"250000\"/></div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"loan-r\">Annual Interest Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"loan-r\" max=\"50\" min=\"0\" step=\"0.05\" type=\"number\" value=\"6.75\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"loan-y\">Loan Tenure (Years)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"loan-y\" max=\"40\" min=\"1\" step=\"1\" type=\"number\" value=\"20\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"loan-extra\">Optional Extra Monthly Principal</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"loan-extra\" min=\"0\" step=\"50\" type=\"number\" value=\"0\"/></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-loan\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "compound": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-compound\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🌱 Wealth</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Compound Interest &amp; APY Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Compounds initial principal plus recurring monthly deposits and calculates true Effective Annual Yield (APY).</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('compound')\" oninput=\"calcRealWorkspace('compound')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ci-p\">Initial Principal</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ci-p\" min=\"0\" step=\"500\" type=\"number\" value=\"10000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ci-m\">Monthly Contribution</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ci-m\" min=\"0\" step=\"50\" type=\"number\" value=\"500\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ci-r\">Nominal Annual Rate (APR %)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ci-r\" max=\"50\" min=\"0\" step=\"0.1\" type=\"number\" value=\"8\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ci-y\">Years to Grow</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ci-y\" max=\"60\" min=\"1\" step=\"1\" type=\"number\" value=\"15\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ci-f\">Compounding Frequency</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ci-f\"><option selected=\"\" value=\"12\">Monthly (12/yr)</option><option value=\"365\">Daily (365/yr)</option><option value=\"4\">Quarterly (4/yr)</option><option value=\"2\">Semi-Annually (2/yr)</option><option value=\"1\">Annually (1/yr)</option></select></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-compound\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "margin": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-margin\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">📈 E-Commerce</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Profit Margin &amp; Break-Even ROAS</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Determines exact unit contribution margin, Break-Even CPA, Break-Even ROAS, and Target ROAS.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('margin')\" oninput=\"calcRealWorkspace('margin')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-price\">Selling Price (AOV)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-price\" min=\"0.01\" step=\"1\" type=\"number\" value=\"80\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-cogs\">Product Cost (COGS)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-cogs\" min=\"0\" step=\"1\" type=\"number\" value=\"22\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-ship\">Shipping &amp; Packaging</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-ship\" min=\"0\" step=\"0.5\" type=\"number\" value=\"7.50\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-fee\">Payment Fee (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-fee\" max=\"30\" min=\"0\" step=\"0.1\" type=\"number\" value=\"2.9\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-fixed\">Fixed Fee / Order</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-fixed\" min=\"0\" step=\"0.05\" type=\"number\" value=\"0.30\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"roas-net\">Target Net Profit Margin (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"roas-net\" max=\"80\" min=\"0\" step=\"1\" type=\"number\" value=\"20\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-margin\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "freelance": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-freelance\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">💼 Freelance</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Freelance Hourly &amp; Day Rate Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Accounts for non-billable admin/sales time, overhead expenses, unpaid vacation weeks, and self-employment taxes.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('freelance')\" oninput=\"calcRealWorkspace('freelance')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fr-net\">Target Annual Net Income</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fr-net\" min=\"1000\" step=\"1000\" type=\"number\" value=\"85000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fr-exp\">Annual Business Expenses</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fr-exp\" min=\"0\" step=\"500\" type=\"number\" value=\"9600\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fr-tax\">Tax Reserve Buffer (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fr-tax\" max=\"60\" min=\"0\" step=\"1\" type=\"number\" value=\"28\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fr-off\">Unpaid Vacation/Sick Weeks</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fr-off\" max=\"30\" min=\"0\" step=\"1\" type=\"number\" value=\"5\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fr-hrs\">Billable Hours per Working Week</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fr-hrs\" max=\"60\" min=\"5\" step=\"1\" type=\"number\" value=\"25\"/></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-freelance\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "invoice": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-invoice\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🧾 Printable PDF</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Printable PDF Invoice Generator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Build itemized B2B invoices with live totals, tax/discount calculations, and clean print-to-PDF formatting.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('invoice')\" oninput=\"calcRealWorkspace('invoice')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-from\">Your Business / Name</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-from\" type=\"text\" value=\"WorkFlowora Studio LLC\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-email\">Your Email</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-email\" type=\"email\" value=\"billing@yourdomain.com\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-client\">Bill To (Client)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-client\" type=\"text\" value=\"Acme Digital Inc.\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-num\">Invoice #</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-num\" type=\"text\" value=\"INV-2026-014\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-date\">Issue Date</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-date\" type=\"date\" value=\"2026-11-19\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-due\">Due Date (Net-15)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-due\" type=\"date\" value=\"2026-12-04\"/></div>\n</div>\n<div>\n<label class=\"block text-xs font-bold text-stone-700 mb-1\">Line Items</label>\n<div class=\"space-y-2\" id=\"wf-inv-rows\">\n<div class=\"grid grid-cols-12 gap-2 wf-inv-row\">\n<input class=\"col-span-6 px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-desc\" type=\"text\" value=\"UX Architecture &amp; Wireframes\"/>\n<input class=\"col-span-2 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-qty\" min=\"0\" step=\"0.5\" type=\"number\" value=\"12\"/>\n<input class=\"col-span-3 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-rate\" min=\"0\" step=\"1\" type=\"number\" value=\"110\"/>\n<button class=\"col-span-1 rounded-lg bg-stone-200 text-xs font-bold\" onclick=\"wfRemoveInvRow(this)\" type=\"button\">×</button>\n</div>\n<div class=\"grid grid-cols-12 gap-2 wf-inv-row\">\n<input class=\"col-span-6 px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-desc\" type=\"text\" value=\"Performance Audit\"/>\n<input class=\"col-span-2 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-qty\" min=\"0\" step=\"1\" type=\"number\" value=\"1\"/>\n<input class=\"col-span-3 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-rate\" min=\"0\" step=\"1\" type=\"number\" value=\"650\"/>\n<button class=\"col-span-1 rounded-lg bg-stone-200 text-xs font-bold\" onclick=\"wfRemoveInvRow(this)\" type=\"button\">×</button>\n</div>\n</div>\n<button class=\"mt-2 px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-xs font-bold text-charcoal\" onclick=\"wfAddInvRow()\" type=\"button\">+ Add Line Item</button>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-tax\">Tax (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-tax\" max=\"50\" min=\"0\" step=\"0.5\" type=\"number\" value=\"0\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-disc\">Discount (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-disc\" max=\"100\" min=\"0\" step=\"0.5\" type=\"number\" value=\"0\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inv-notes\">Payment Terms &amp; Late Fee Clause</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inv-notes\" type=\"text\" value=\"Net-15. Overdue balances accrue 1.5% monthly late fee after due date.\"/></div>\n<button class=\"btn-coral px-5 py-2.5 text-sm w-full\" onclick=\"window.print()\" type=\"button\">🖨️ Print / Save PDF Invoice</button>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-invoice\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "wordcount": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-wordcount\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🎙️ WPM &amp; Speech</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Word &amp; Speaking Time (WPM) Counter</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Real-time word, character, sentence, silent reading (238 WPM), and presentation pacing (130 WPM) counter.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('wordcount')\" oninput=\"calcRealWorkspace('wordcount')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"wpm-text\">Paste Your Speech, Video Script, or Article</label><textarea class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"wpm-text\" rows=\"6\">Good morning everyone. Today we are reviewing our quarterly cash runway, customer acquisition efficiency, and how tightening onboarding cut churn by twenty-two percent. Let us walk through the three numbers that matter most for Q4 execution.</textarea></div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"wpm-read\">Silent Reading Speed (WPM)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"wpm-read\" max=\"600\" min=\"80\" step=\"5\" type=\"number\" value=\"238\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"wpm-speak\">Speaking Pace (WPM)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"wpm-speak\" max=\"260\" min=\"70\" step=\"5\" type=\"number\" value=\"130\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-wordcount\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "bmi": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-bmi\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏃 Health</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">BMI &amp; TDEE Calorie Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Computes WHO Body Mass Index, Mifflin-St Jeor Basal Metabolic Rate (BMR), and daily TDEE targets.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('bmi')\" oninput=\"calcRealWorkspace('bmi')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bt-sex\">Biological Sex</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bt-sex\"><option value=\"male\">Male</option><option value=\"female\">Female</option></select></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bt-age\">Age (Years)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bt-age\" max=\"100\" min=\"15\" type=\"number\" value=\"30\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bt-w\">Weight (kg)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bt-w\" max=\"250\" min=\"30\" step=\"0.5\" type=\"number\" value=\"74\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bt-h\">Height (cm)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bt-h\" max=\"230\" min=\"120\" step=\"1\" type=\"number\" value=\"176\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bt-act\">Weekly Activity Level</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bt-act\"><option value=\"1.2\">Sedentary (1.2x)</option><option value=\"1.375\">Lightly Active (1.375x)</option><option selected=\"\" value=\"1.55\">Moderately Active (1.55x)</option><option value=\"1.725\">Very Active (1.725x)</option><option value=\"1.9\">Athlete / Heavy Labor (1.9x)</option></select></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-bmi\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "cacltv": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-cacltv\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🚀 SaaS</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">SaaS LTV:CAC &amp; Payback Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Gross-margin-adjusted Customer Lifetime Value, LTV:CAC efficiency ratio, and CAC payback months.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('cacltv')\" oninput=\"calcRealWorkspace('cacltv')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"saas-arpu\">Monthly ARPU</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"saas-arpu\" min=\"1\" step=\"5\" type=\"number\" value=\"99\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"saas-gm\">Gross Margin (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"saas-gm\" max=\"100\" min=\"1\" step=\"1\" type=\"number\" value=\"80\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"saas-churn\">Monthly Logo Churn (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"saas-churn\" max=\"50\" min=\"0.1\" step=\"0.1\" type=\"number\" value=\"3.5\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"saas-cac\">Fully Loaded CAC</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"saas-cac\" min=\"1\" step=\"25\" type=\"number\" value=\"550\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-cacltv\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "dti": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-dti\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏠 Mortgage 28/36</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Debt-to-Income (DTI 28/36) Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Evaluates Front-End housing ratio (28% benchmark) and Back-End total debt ratio (36% / 43% QM cap).</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('dti')\" oninput=\"calcRealWorkspace('dti')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-inc\">Gross Monthly Household Income (Pre-Tax)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-inc\" min=\"100\" step=\"100\" type=\"number\" value=\"8500\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-house\">Monthly Housing Payment (PITI + HOA)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-house\" min=\"0\" step=\"50\" type=\"number\" value=\"2150\"/></div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-auto\">Auto Loans</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-auto\" min=\"0\" step=\"20\" type=\"number\" value=\"420\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-stu\">Student Loans</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-stu\" min=\"0\" step=\"20\" type=\"number\" value=\"250\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-cc\">Credit Card Minimums</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-cc\" min=\"0\" step=\"10\" type=\"number\" value=\"130\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"dti-oth\">Other Monthly Debt</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"dti-oth\" min=\"0\" step=\"20\" type=\"number\" value=\"0\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-dti\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "creditpayoff": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-creditpayoff\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">💳 Debt Freedom</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Credit Card Payoff Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Compares your fixed payoff plan against a 2% declining minimum payment trap to show exact interest saved.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('creditpayoff')\" oninput=\"calcRealWorkspace('creditpayoff')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cc-bal\">Current Card Balance</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cc-bal\" min=\"50\" step=\"100\" type=\"number\" value=\"6500\"/></div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cc-apr\">Credit Card APR (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cc-apr\" max=\"60\" min=\"0\" step=\"0.1\" type=\"number\" value=\"24.99\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cc-pmt\">Planned Monthly Payment</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cc-pmt\" min=\"10\" step=\"10\" type=\"number\" value=\"260\"/></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cc-min\">Minimum Payment Rule (% of balance, $25 floor)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cc-min\" max=\"10\" min=\"1\" step=\"0.5\" type=\"number\" value=\"2\"/></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-creditpayoff\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "salary": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-salary\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">💰 Budgeting</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Salary 50/30/20 Budget Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Allocates net pay into Needs, Wants, and Savings/Debt with 6-month emergency fund milestones.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('salary')\" oninput=\"calcRealWorkspace('salary')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bg-net\">Monthly Take-Home (Net) Salary</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bg-net\" min=\"100\" step=\"100\" type=\"number\" value=\"5200\"/></div>\n<div class=\"grid grid-cols-3 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bg-n\">Needs (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bg-n\" max=\"100\" min=\"0\" step=\"5\" type=\"number\" value=\"50\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bg-w\">Wants (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bg-w\" max=\"100\" min=\"0\" step=\"5\" type=\"number\" value=\"30\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"bg-s\">Savings (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"bg-s\" max=\"100\" min=\"0\" step=\"5\" type=\"number\" value=\"20\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-salary\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "tax": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-tax\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏛️ US 2026 Rules</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">US 1099 Self-Employment Tax (2026)</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Applies 92.35% SE taxable base, 15.3% Social Security/Medicare ($184,500 cap), 50% SE deduction, and 2026 federal brackets.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('tax')\" oninput=\"calcRealWorkspace('tax')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"t1099-gross\">Annual Gross 1099 Revenue ($ USD)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"t1099-gross\" min=\"0\" step=\"1000\" type=\"number\" value=\"110000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"t1099-exp\">Schedule C Deductions ($ USD)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"t1099-exp\" min=\"0\" step=\"500\" type=\"number\" value=\"18000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"t1099-st\">Filing Status</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"t1099-st\"><option value=\"single\">Single</option><option value=\"mfj\">Married Filing Jointly</option><option value=\"hoh\">Head of Household</option></select></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"t1099-state\">Est. State Tax (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"t1099-state\" max=\"15\" min=\"0\" step=\"0.5\" type=\"number\" value=\"5\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-tax\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "runway": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-runway\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🔥 Startups</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Startup Cash Runway &amp; Burn Rate</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Models zero-growth runway floor vs. month-by-month compounding MRR to test Default Alive status.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('runway')\" oninput=\"calcRealWorkspace('runway')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"sr-cash\">Cash Balance on Hand</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"sr-cash\" min=\"0\" step=\"10000\" type=\"number\" value=\"650000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"sr-burn\">Monthly Gross Burn</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"sr-burn\" min=\"100\" step=\"1000\" type=\"number\" value=\"62000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"sr-mrr\">Current Monthly Revenue (MRR)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"sr-mrr\" min=\"0\" step=\"1000\" type=\"number\" value=\"24000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"sr-g\">Monthly MRR Growth (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"sr-g\" max=\"100\" min=\"-20\" step=\"0.5\" type=\"number\" value=\"8\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-runway\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "retirement": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-retirement\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏖️ FIRE 4% Rule</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">FIRE Retirement Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Computes your 25x FIRE Number, Safe Withdrawal monthly passive income, and month-by-month years to FIRE.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('retirement')\" oninput=\"calcRealWorkspace('retirement')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-age\">Current Age</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-age\" max=\"80\" min=\"18\" type=\"number\" value=\"31\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-port\">Current Invested Portfolio</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-port\" min=\"0\" step=\"5000\" type=\"number\" value=\"85000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-exp\">Annual Retirement Expenses</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-exp\" min=\"5000\" step=\"1000\" type=\"number\" value=\"48000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-save\">Monthly Investment Savings</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-save\" min=\"0\" step=\"100\" type=\"number\" value=\"2200\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-ret\">Expected Real Return (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-ret\" max=\"15\" min=\"1\" step=\"0.25\" type=\"number\" value=\"7\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"fire-swr\">Safe Withdrawal Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"fire-swr\" max=\"6\" min=\"2\" step=\"0.1\" type=\"number\" value=\"4\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-retirement\">\n<p class=\"text-sm text-stone-500\">Calculating...</p>\n</div>\n</div>\n</div>", "refinance": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-refinance\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🔄 Mortgage</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Mortgage Refinance Break-Even</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Compares current remaining mortgage P&amp;I against your refinance offer to compute exact break-even months and lifetime interest impact.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('refinance')\" oninput=\"calcRealWorkspace('refinance')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-bal\">Remaining Loan Balance</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-bal\" min=\"1000\" step=\"5000\" type=\"number\" value=\"320000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-cur-r\">Current Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-cur-r\" max=\"30\" min=\"0\" step=\"0.05\" type=\"number\" value=\"7.25\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-cur-y\">Remaining Years</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-cur-y\" max=\"40\" min=\"1\" type=\"number\" value=\"24\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-new-r\">New Refinance Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-new-r\" max=\"30\" min=\"0\" step=\"0.05\" type=\"number\" value=\"6.00\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-new-y\">New Loan Term (Years)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-new-y\" max=\"40\" min=\"5\" type=\"number\" value=\"20\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ref-cost\">Total Closing Costs</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ref-cost\" min=\"0\" step=\"250\" type=\"number\" value=\"5200\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-refinance\"></div>\n</div>\n</div>", "rental": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-rental\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🏢 Real Estate</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Rental Cap Rate &amp; Cash-on-Cash ROI</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Calculates Annual NOI, unlevered Cap Rate, 30-year mortgage debt service, monthly cash flow, and Cash-on-Cash ROI.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('rental')\" oninput=\"calcRealWorkspace('rental')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-price\">Purchase Price</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-price\" min=\"10000\" step=\"5000\" type=\"number\" value=\"300000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-down\">Down Payment (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-down\" max=\"100\" min=\"0\" step=\"5\" type=\"number\" value=\"25\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-close\">Closing &amp; Rehab Costs</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-close\" min=\"0\" step=\"500\" type=\"number\" value=\"9000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-rent\">Monthly Gross Rent</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-rent\" min=\"100\" step=\"50\" type=\"number\" value=\"2650\"/></div>\n</div>\n<div class=\"grid grid-cols-3 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-vac\">Vacancy (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-vac\" max=\"40\" min=\"0\" step=\"1\" type=\"number\" value=\"6\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-exp\">Monthly OpEx</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-exp\" min=\"0\" step=\"25\" type=\"number\" value=\"820\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"ren-rate\">Mortgage Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"ren-rate\" max=\"20\" min=\"0\" step=\"0.1\" type=\"number\" value=\"6.75\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-rental\"></div>\n</div>\n</div>", "emergency": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-emergency\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">🛡️ Safety Net</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Emergency Fund Runway Calculator</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Sizes your bare-bones safety net and simulates exact months to full funding with monthly high-yield interest.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('emergency')\" oninput=\"calcRealWorkspace('emergency')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"em-exp\">Monthly Essential Expenses</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"em-exp\" min=\"100\" step=\"100\" type=\"number\" value=\"3200\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"em-mo\">Target Runway (Months)</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"em-mo\"><option value=\"3\">3 Months (Dual W-2)</option><option selected=\"\" value=\"6\">6 Months (Standard)</option><option value=\"9\">9 Months (Freelance)</option><option value=\"12\">12 Months (Max Buffer)</option></select></div>\n</div>\n<div class=\"grid grid-cols-3 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"em-cur\">Current Cash Saved</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"em-cur\" min=\"0\" step=\"250\" type=\"number\" value=\"4500\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"em-add\">Monthly Addition</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"em-add\" min=\"0\" step=\"50\" type=\"number\" value=\"800\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"em-apy\">HYSA APY (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"em-apy\" max=\"15\" min=\"0\" step=\"0.1\" type=\"number\" value=\"4.25\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-emergency\"></div>\n</div>\n</div>", "nrr": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-nrr\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">📊 SaaS Metrics</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">SaaS NRR, GRR &amp; Rule of 40</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Evaluates cohort Net Revenue Retention (NRR), Gross Revenue Retention (GRR), and the SaaS Rule of 40 score.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('nrr')\" oninput=\"calcRealWorkspace('nrr')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-start\">Starting Cohort MRR</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-start\" min=\"100\" step=\"1000\" type=\"number\" value=\"100000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-exp\">Expansion MRR (Upgrades)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-exp\" min=\"0\" step=\"500\" type=\"number\" value=\"22000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-con\">Contraction MRR (Downgrades)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-con\" min=\"0\" step=\"500\" type=\"number\" value=\"4000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-ch\">Churned MRR (Cancellations)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-ch\" min=\"0\" step=\"500\" type=\"number\" value=\"7000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-yoy\">YoY Revenue Growth (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-yoy\" max=\"300\" min=\"-50\" step=\"1\" type=\"number\" value=\"36\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"nrr-fcf\">Free Cash Flow Margin (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"nrr-fcf\" max=\"80\" min=\"-100\" step=\"1\" type=\"number\" value=\"8\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-nrr\"></div>\n</div>\n</div>", "inflation": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-inflation\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">📉 Macro</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Inflation &amp; Purchasing Power</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Computes future purchasing power in today's dollars and the nominal future amount needed to preserve lifestyle.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('inflation')\" oninput=\"calcRealWorkspace('inflation')\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inf-amt\">Cash Amount Today</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inf-amt\" min=\"100\" step=\"1000\" type=\"number\" value=\"100000\"/></div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inf-r\">Average Annual Inflation (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inf-r\" max=\"30\" min=\"0\" step=\"0.1\" type=\"number\" value=\"3.2\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"inf-y\">Time Horizon (Years)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"inf-y\" max=\"60\" min=\"1\" step=\"1\" type=\"number\" value=\"15\"/></div>\n</div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-inflation\"></div>\n</div>\n</div>", "capgains": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-capgains\">\n\n<div>\n<span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">💹 2026 US Tax</span>\n<h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Capital Gains Tax Estimator (2026)</h2>\n<p class=\"text-sm text-stone-600 mt-1\">Estimates 2026 US federal Long-Term (0%/15%/20%) vs. Short-Term ordinary capital gains tax plus 3.8% NIIT.</p>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" onchange=\"calcRealWorkspace('capgains')\" oninput=\"calcRealWorkspace('capgains')\">\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cg-buy\">Cost Basis (Purchase Price USD)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cg-buy\" min=\"0\" step=\"1000\" type=\"number\" value=\"30000\"/></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cg-sell\">Sale Proceeds (USD)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cg-sell\" min=\"0\" step=\"1000\" type=\"number\" value=\"50000\"/></div>\n</div>\n<div class=\"grid grid-cols-2 gap-3\">\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cg-hold\">Holding Period</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cg-hold\"><option selected=\"\" value=\"long\">Long-Term (&gt; 1 Year)</option><option value=\"short\">Short-Term (≤ 1 Year)</option></select></div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cg-st\">Filing Status</label><select class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cg-st\"><option value=\"single\">Single</option><option value=\"mfj\">Married Filing Jointly</option><option value=\"hoh\">Head of Household</option></select></div>\n</div>\n<div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"cg-inc\">Other Taxable Ordinary Income (USD)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"cg-inc\" min=\"0\" step=\"2500\" type=\"number\" value=\"95000\"/></div>\n</div>\n<div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-capgains\"></div>\n</div>\n</div>", "rentvsbuy": "<div class=\"clean-card p-5 sm:p-7 space-y-5 bg-white border-2 border-orange-200\" id=\"workspace-rentvsbuy\">\n\n  <div>\n    <span class=\"px-3 py-1 rounded-full bg-orange-100 text-terracottaDark text-xs font-bold\">⚖️ Viral Simulator</span>\n    <h2 class=\"font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2\">Rent vs. Buy 10-Year Net Worth Showdown</h2>\n    <p class=\"text-sm text-stone-600 mt-1\">Models mortgage amortization, property tax, 1% maintenance, 6% selling costs, rent inflation, and down-payment stock market opportunity cost.</p>\n  </div>\n  <div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-start\">\n    <div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" oninput=\"calcRealWorkspace('rentvsbuy')\" onchange=\"calcRealWorkspace('rentvsbuy')\">\n      <div class=\"grid grid-cols-2 gap-3\">\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-price\">Home Purchase Price</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-price\" type=\"number\" value=\"450000\" min=\"50000\" step=\"10000\"></div>\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-down\">Down Payment (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-down\" type=\"number\" value=\"20\" min=\"3\" max=\"80\" step=\"1\"></div>\n      </div>\n      <div class=\"grid grid-cols-2 gap-3\">\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-rate\">30-Yr Mortgage Rate (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-rate\" type=\"number\" value=\"6.5\" min=\"1\" max=\"18\" step=\"0.1\"></div>\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-app\">Annual Home Appreciation (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-app\" type=\"number\" value=\"3.5\" min=\"0\" max=\"15\" step=\"0.25\"></div>\n      </div>\n      <div class=\"grid grid-cols-2 gap-3\">\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-rent\">Comparable Monthly Rent</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-rent\" type=\"number\" value=\"2400\" min=\"300\" step=\"50\"></div>\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-rinf\">Annual Rent Increase (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-rinf\" type=\"number\" value=\"3.0\" min=\"0\" max=\"15\" step=\"0.25\"></div>\n      </div>\n      <div class=\"grid grid-cols-2 gap-3\">\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-inv\">Stock Index Return (%)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-inv\" type=\"number\" value=\"8.0\" min=\"1\" max=\"15\" step=\"0.25\"></div>\n        <div><label class=\"block text-xs font-bold text-stone-700 mb-1\" for=\"rvb-yrs\">Holding Horizon (Years)</label><input class=\"w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-orange-500\" id=\"rvb-yrs\" type=\"number\" value=\"10\" min=\"1\" max=\"30\" step=\"1\"></div>\n      </div>\n    </div>\n    <div class=\"space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200\" id=\"ws-out-rentvsbuy\"></div>\n  </div>\n</div>"};
+
+  function wfNum(id, fb) {
+      var el = document.getElementById(id);
+      if (!el) return fb || 0;
+      var v = parseFloat(el.value);
+      return isFinite(v) ? v : (fb || 0);
+    }
+    function wfStr(id, fb) {
+      var el = document.getElementById(id);
+      return el ? el.value : (fb || '');
+    }
+    function wfEsc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function wfMoney(v, symOverride) {
+      var sym = symOverride || window.GLOBAL_CURRENCY || '$';
+      var n = isFinite(v) ? v : 0;
+      var sign = n < 0 ? '-' : '';
+      return sign + sym + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function wfMetric(label, val, idAttr) {
+      return '<div class="p-3.5 rounded-xl bg-white border border-stone-200">' +
+        '<div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">' + label + '</div>' +
+        '<div class="font-display font-extrabold text-lg text-charcoal mt-0.5"' + (idAttr ? ' id="' + idAttr + '"' : '') + '>' + val + '</div>' +
+      '</div>';
+    }
+    function wfHero(label, val, idAttr) {
+      return '<div class="p-4 rounded-2xl bg-orange-50 border border-orange-200">' +
+        '<div class="text-xs font-bold uppercase tracking-wider text-terracottaDark">' + label + '</div>' +
+        '<div class="font-display font-extrabold text-2xl sm:text-3xl text-terracottaDark mt-1"' + (idAttr ? ' id="' + idAttr + '"' : '') + '>' + val + '</div>' +
+      '</div>';
+    }
+    function wfAddInvRow() {
+      var wrap = document.getElementById('wf-inv-rows');
+      if (!wrap) return;
+      var d = document.createElement('div');
+      d.className = 'grid grid-cols-12 gap-2 wf-inv-row';
+      d.innerHTML = '<input class="col-span-6 px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-desc" type="text" value="Consulting Services">' +
+        '<input class="col-span-2 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-qty" type="number" value="1" min="0" step="0.5">' +
+        '<input class="col-span-3 px-2 py-2 rounded-lg border border-stone-300 bg-white text-xs inv-rate" type="number" value="100" min="0" step="1">' +
+        '<button type="button" onclick="wfRemoveInvRow(this)" class="col-span-1 rounded-lg bg-stone-200 text-xs font-bold">×</button>';
+      wrap.appendChild(d);
+      calcRealWorkspace('invoice');
+    }
+    function wfRemoveInvRow(btn) {
+      var wrap = document.getElementById('wf-inv-rows');
+      if (wrap && wrap.querySelectorAll('.wf-inv-row').length > 1) {
+        btn.closest('.wf-inv-row').remove();
+        calcRealWorkspace('invoice');
+      }
+    }
+
+    
+function calcRealWorkspace(tid) {
+      var out = document.getElementById('ws-out-' + tid);
+      if (!out) return;
+
+      if (tid === 'loan') {
+        var P = Math.max(0, wfNum('loan-p', 250000));
+        var r = Math.max(0, wfNum('loan-r', 6.75)) / 12 / 100;
+        var yrs = Math.max(1, Math.min(50, wfNum('loan-y', 20)));
+        var extra = Math.max(0, wfNum('loan-extra', 0));
+        var n = Math.round(yrs * 12);
+        var emi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : (P / n);
+        var baseInt = Math.max(0, emi * n - P);
+        var bal = P, mo = 0, actInt = 0;
+        while (bal > 0.01 && mo < 720) {
+          mo++;
+          var mi = bal * r;
+          var mp = Math.min(bal, (emi - mi) + extra);
+          if (mp <= 0) break;
+          bal = Math.max(0, bal - mp);
+          actInt += mi;
+        }
+        var saved = Math.max(0, baseInt - actInt);
+        var prinPct = (P + actInt) > 0 ? (P / (P + actInt) * 100) : 100;
+        out.innerHTML = wfHero('Monthly EMI Payment', wfMoney(emi) + ' / mo', 'loan-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Total Interest', wfMoney(actInt), 'loan-out2') +
+            wfMetric('Total Payment', wfMoney(P + actInt), 'loan-out3') +
+            wfMetric('Interest Saved (Extra)', wfMoney(saved)) +
+            wfMetric('Payoff Time', (mo / 12).toFixed(1) + ' yrs (' + Math.max(0, n - mo) + ' mo saved)') +
+          '</div>' +
+          '<div class="w-full h-3 rounded-full bg-stone-200 overflow-hidden flex"><div style="width:' + prinPct.toFixed(1) + '%" class="bg-orange-600"></div><div style="width:' + (100 - prinPct).toFixed(1) + '%" class="bg-stone-400"></div></div>' +
+          '<p class="text-xs text-stone-500">Principal ' + prinPct.toFixed(1) + '% vs. Interest ' + (100 - prinPct).toFixed(1) + '%</p>';
+      } else if (tid === 'compound') {
+        var P = Math.max(0, wfNum('ci-p', 10000));
+        var pmt = Math.max(0, wfNum('ci-m', 500));
+        var r = Math.max(0, wfNum('ci-r', 8)) / 100;
+        var t = Math.max(1, Math.min(60, wfNum('ci-y', 15)));
+        var m = Math.max(1, wfNum('ci-f', 12));
+        var apy = (Math.pow(1 + r / m, m) - 1) * 100;
+        var mEff = Math.pow(1 + r / m, m / 12) - 1;
+        var months = Math.round(t * 12);
+        var fv = P * Math.pow(1 + r / m, m * t) + (mEff === 0 ? pmt * months : pmt * ((Math.pow(1 + mEff, months) - 1) / mEff));
+        var contrib = P + pmt * months;
+        var gain = Math.max(0, fv - contrib);
+        out.innerHTML = wfHero('Projected Future Value', wfMoney(fv), 'compound-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Total Contributions', wfMoney(contrib), 'compound-out2') +
+            wfMetric('Compound Interest Earned', wfMoney(gain), 'compound-out3') +
+            wfMetric('Effective Annual Yield (APY)', apy.toFixed(2) + '%') +
+            wfMetric('Growth Multiple', (contrib > 0 ? (fv / contrib).toFixed(2) : '0.00') + 'x') +
+          '</div>';
+      } else if (tid === 'margin') {
+        var price = Math.max(0.01, wfNum('roas-price', 80));
+        var cogs = Math.max(0, wfNum('roas-cogs', 22));
+        var ship = Math.max(0, wfNum('roas-ship', 7.5));
+        var fee = price * (Math.max(0, wfNum('roas-fee', 2.9)) / 100) + Math.max(0, wfNum('roas-fixed', 0.3));
+        var targetNet = Math.max(0, wfNum('roas-net', 20));
+        var profit = price - (cogs + ship + fee);
+        var marginPct = (profit / price) * 100;
+        var beRoas = profit > 0 ? price / profit : Infinity;
+        var tRoas = (marginPct - targetNet) > 0 ? 100 / (marginPct - targetNet) : Infinity;
+        out.innerHTML = wfHero('Break-Even ROAS', isFinite(beRoas) ? beRoas.toFixed(2) + 'x' : 'N/A', 'margin-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Contribution Profit / Order', wfMoney(profit), 'margin-out2') +
+            wfMetric('Pre-Ad Profit Margin', marginPct.toFixed(1) + '%', 'margin-out3') +
+            wfMetric('Break-Even CPA (Max Ad Spend)', wfMoney(Math.max(0, profit))) +
+            wfMetric('Target ROAS (' + targetNet + '% Net)', isFinite(tRoas) ? tRoas.toFixed(2) + 'x' : 'Unachievable') +
+          '</div>';
+      } else if (tid === 'freelance') {
+        var net = Math.max(0, wfNum('fr-net', 85000));
+        var exp = Math.max(0, wfNum('fr-exp', 9600));
+        var tax = Math.max(0, Math.min(70, wfNum('fr-tax', 28))) / 100;
+        var off = Math.max(0, Math.min(40, wfNum('fr-off', 5)));
+        var hrs = Math.max(1, wfNum('fr-hrs', 25));
+        var annHrs = Math.max(1, 52 - off) * hrs;
+        var gross = (net / (1 - tax)) + exp;
+        var hrRate = gross / annHrs;
+        out.innerHTML = wfHero('Minimum Billable Hourly Rate', wfMoney(hrRate) + ' / hr', 'freelance-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Full-Day Rate (8 hrs)', wfMoney(hrRate * 8), 'freelance-out2') +
+            wfMetric('Annual Gross Revenue Needed', wfMoney(gross), 'freelance-out3') +
+            wfMetric('Monthly Revenue Target', wfMoney(gross / 12)) +
+            wfMetric('Annual Billable Hours', annHrs.toLocaleString('en-US') + ' hrs') +
+          '</div>';
+      } else if (tid === 'invoice') {
+        var rows = document.querySelectorAll('#wf-inv-rows .wf-inv-row');
+        var sub = 0, htmlRows = '';
+        rows.forEach(function (r) {
+          var d = r.querySelector('.inv-desc').value || 'Service';
+          var q = Math.max(0, parseFloat(r.querySelector('.inv-qty').value) || 0);
+          var rt = Math.max(0, parseFloat(r.querySelector('.inv-rate').value) || 0);
+          var amt = q * rt; sub += amt;
+          htmlRows += '<tr class="border-b border-stone-200"><td class="py-1.5">' + wfEsc(d) + '</td><td class="py-1.5 text-right">' + q + '</td><td class="py-1.5 text-right">' + wfMoney(rt) + '</td><td class="py-1.5 text-right font-bold">' + wfMoney(amt) + '</td></tr>';
+        });
+        var discPct = Math.max(0, Math.min(100, wfNum('inv-disc', 0)));
+        var taxPct = Math.max(0, wfNum('inv-tax', 0));
+        var disc = sub * (discPct / 100);
+        var tax = (sub - disc) * (taxPct / 100);
+        var grand = sub - disc + tax;
+        out.innerHTML = '<div class="bg-white text-stone-900 p-5 rounded-xl border border-stone-300 text-xs space-y-3">' +
+          '<div class="flex justify-between border-b-2 border-stone-900 pb-2"><div><div class="font-extrabold text-base">INVOICE</div><div class="font-bold">' + wfEsc(wfStr('inv-from')) + '</div><div class="text-stone-500">' + wfEsc(wfStr('inv-email')) + '</div></div>' +
+          '<div class="text-right"><div><strong>#</strong> ' + wfEsc(wfStr('inv-num')) + '</div><div><strong>Date:</strong> ' + wfEsc(wfStr('inv-date')) + '</div><div><strong>Due:</strong> ' + wfEsc(wfStr('inv-due')) + '</div></div></div>' +
+          '<div><strong>Bill To:</strong> ' + wfEsc(wfStr('inv-client')) + '</div>' +
+          '<table class="w-full"><thead><tr class="border-b border-stone-300 text-stone-500"><th class="text-left py-1">Item</th><th class="text-right py-1">Qty</th><th class="text-right py-1">Rate</th><th class="text-right py-1">Amount</th></tr></thead><tbody>' + htmlRows + '</tbody></table>' +
+          '<div class="text-right space-y-0.5 pt-2"><div>Subtotal: <strong id="invoice-out2">' + wfMoney(sub) + '</strong></div>' +
+          (disc > 0 ? '<div>Discount: -' + wfMoney(disc) + '</div>' : '') +
+          (tax > 0 ? '<div>Tax: ' + wfMoney(tax) + '</div>' : '') +
+          '<div class="text-base font-extrabold pt-1 border-t border-stone-300">Total Due: <span id="invoice-out1">' + wfMoney(grand) + '</span></div></div>' +
+          '<div class="text-[11px] text-stone-500 border-t border-dashed border-stone-300 pt-2">' + wfEsc(wfStr('inv-notes')) + '</div></div>';
+      } else if (tid === 'wordcount') {
+        var txt = wfStr('wpm-text', '');
+        var tr = txt.trim();
+        var words = tr ? tr.split(/\s+/).filter(Boolean).length : 0;
+        var chars = txt.length;
+        var charsNo = txt.replace(/\s+/g, '').length;
+        var sents = tr ? tr.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; }).length : 0;
+        var rWpm = Math.max(60, wfNum('wpm-read', 238));
+        var sWpm = Math.max(60, wfNum('wpm-speak', 130));
+        function fmtS(sec) { var s = Math.round(sec); return Math.floor(s/60) + 'm ' + (s%60 < 10 ? '0' : '') + (s%60) + 's'; }
+        out.innerHTML = wfHero('Speaking Time (' + sWpm + ' WPM)', fmtS((words / sWpm) * 60), 'wordcount-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Silent Reading (' + rWpm + ' WPM)', fmtS((words / rWpm) * 60), 'wordcount-out2') +
+            wfMetric('Total Words', words.toLocaleString('en-US'), 'wordcount-out3') +
+            wfMetric('Characters (incl. spaces)', chars.toLocaleString('en-US')) +
+            wfMetric('Sentences / Avg Word Len', sents + ' / ' + (words > 0 ? (charsNo / words).toFixed(1) : '0.0')) +
+          '</div>';
+      } else if (tid === 'bmi') {
+        var sex = wfStr('bt-sex', 'male');
+        var age = Math.max(15, wfNum('bt-age', 30));
+        var w = Math.max(25, wfNum('bt-w', 74));
+        var h = Math.max(100, wfNum('bt-h', 176));
+        var act = wfNum('bt-act', 1.55);
+        var bmi = w / ((h / 100) * (h / 100));
+        var bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
+        var tdee = bmr * act;
+        var cat = bmi < 18.5 ? 'Underweight' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Overweight' : 'Obese'));
+        out.innerHTML = wfHero('Maintenance Calories (TDEE)', Math.round(tdee).toLocaleString('en-US') + ' kcal/day', 'bmi-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('BMI & WHO Category', bmi.toFixed(1) + ' (' + cat + ')', 'bmi-out2') +
+            wfMetric('Mifflin-St Jeor BMR', Math.round(bmr).toLocaleString('en-US') + ' kcal', 'bmi-out3') +
+            wfMetric('Fat Loss (-500 kcal)', Math.max(1200, Math.round(tdee - 500)).toLocaleString('en-US') + ' kcal') +
+            wfMetric('Lean Bulk (+300 kcal)', Math.round(tdee + 300).toLocaleString('en-US') + ' kcal') +
+          '</div>';
+      } else if (tid === 'cacltv') {
+        var arpu = Math.max(0.01, wfNum('saas-arpu', 99));
+        var gm = Math.max(1, Math.min(100, wfNum('saas-gm', 80))) / 100;
+        var churn = Math.max(0.05, wfNum('saas-churn', 3.5)) / 100;
+        var cac = Math.max(0.01, wfNum('saas-cac', 550));
+        var life = 1 / churn;
+        var mGp = arpu * gm;
+        var ltv = mGp * life;
+        var ratio = ltv / cac;
+        var payback = cac / mGp;
+        out.innerHTML = wfHero('LTV : CAC Ratio', ratio.toFixed(2) + ' : 1', 'cacltv-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Gross-Margin LTV', wfMoney(ltv), 'cacltv-out2') +
+            wfMetric('CAC Payback Period', payback.toFixed(1) + ' months', 'cacltv-out3') +
+            wfMetric('Avg Customer Lifespan', life.toFixed(1) + ' months') +
+            wfMetric('Monthly Gross Profit / User', wfMoney(mGp)) +
+          '</div>';
+      } else if (tid === 'dti') {
+        var inc = Math.max(1, wfNum('dti-inc', 8500));
+        var house = Math.max(0, wfNum('dti-house', 2150));
+        var oth = Math.max(0, wfNum('dti-auto', 420)) + Math.max(0, wfNum('dti-stu', 250)) + Math.max(0, wfNum('dti-cc', 130)) + Math.max(0, wfNum('dti-oth', 0));
+        var tot = house + oth;
+        var front = (house / inc) * 100;
+        var back = (tot / inc) * 100;
+        var status = (front <= 28 && back <= 36) ? 'Meets 28/36 Benchmark' : (back <= 43 ? 'Within 43% QM Cap' : 'Above 43% Risk Cap');
+        out.innerHTML = wfHero('Back-End (Total) DTI', back.toFixed(1) + '% — ' + status, 'dti-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Front-End (Housing) DTI', front.toFixed(1) + '% (Target ≤28%)', 'dti-out2') +
+            wfMetric('Total Monthly Debt', wfMoney(tot), 'dti-out3') +
+            wfMetric('Non-Housing Debt', wfMoney(oth)) +
+            wfMetric('Room Under 36% Cap', wfMoney(Math.max(0, inc * 0.36 - tot)) + '/mo') +
+          '</div>';
+      } else if (tid === 'creditpayoff') {
+        var b0 = Math.max(0, wfNum('cc-bal', 6500));
+        var apr = Math.max(0, wfNum('cc-apr', 24.99));
+        var pmt = Math.max(1, wfNum('cc-pmt', 260));
+        var minP = Math.max(1, wfNum('cc-min', 2)) / 100;
+        var r = apr / 12 / 100;
+        if (r > 0 && pmt <= b0 * r) {
+          out.innerHTML = wfHero('Warning: Never Paid Off', 'Increase payment above ' + wfMoney(b0 * r + 10), 'creditpayoff-out1');
+          return;
+        }
+        var b = b0, mF = 0, iF = 0;
+        while (b > 0.01 && mF < 600) { mF++; var i1 = b * r; var p1 = Math.min(b + i1, pmt); iF += i1; b = b + i1 - p1; }
+        var bm = b0, mM = 0, iM = 0;
+        while (bm > 0.01 && mM < 600) { mM++; var i2 = bm * r; var p2 = Math.max(25, bm * minP); if (p2 <= i2 + 0.01) p2 = i2 + Math.max(1, bm * 0.01); p2 = Math.min(bm + i2, p2); iM += i2; bm = bm + i2 - p2; }
+        out.innerHTML = wfHero('Debt-Free Timeline', mF + ' months (' + (mF / 12).toFixed(1) + ' yrs)', 'creditpayoff-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Total Interest (Fixed Plan)', wfMoney(iF), 'creditpayoff-out2') +
+            wfMetric('Interest Saved vs. Minimums', wfMoney(Math.max(0, iM - iF)), 'creditpayoff-out3') +
+            wfMetric('Total Paid (Fixed)', wfMoney(b0 + iF)) +
+            wfMetric('Min-Payment Trap Duration', mM >= 600 ? '50+ yrs' : mM + ' mo (' + (mM / 12).toFixed(1) + ' yrs)') +
+          '</div>';
+      } else if (tid === 'salary') {
+        var net = Math.max(0, wfNum('bg-net', 5200));
+        var pn = Math.max(0, wfNum('bg-n', 50)), pw = Math.max(0, wfNum('bg-w', 30)), ps = Math.max(0, wfNum('bg-s', 20));
+        var s = pn + pw + ps || 100;
+        var needs = net * (pn / s), wants = net * (pw / s), save = net * (ps / s);
+        out.innerHTML = wfHero('Annual Savings & Debt Power', wfMoney(save * 12) + ' / yr', 'salary-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Needs (' + Math.round(pn / s * 100) + '%)', wfMoney(needs) + '/mo', 'salary-out2') +
+            wfMetric('Wants (' + Math.round(pw / s * 100) + '%)', wfMoney(wants) + '/mo', 'salary-out3') +
+            wfMetric('Savings & Debt (' + Math.round(ps / s * 100) + '%)', wfMoney(save) + '/mo') +
+            wfMetric('6-Mo Emergency Fund Goal', wfMoney(needs * 6) + (save > 0 ? ' (' + Math.ceil((needs * 6) / save) + ' mo)' : '')) +
+          '</div>';
+      } else if (tid === 'tax') {
+        var gross = Math.max(0, wfNum('t1099-gross', 110000));
+        var exp = Math.max(0, wfNum('t1099-exp', 18000));
+        var st = wfStr('t1099-st', 'single');
+        var stPct = Math.max(0, wfNum('t1099-state', 5)) / 100;
+        var netP = Math.max(0, gross - exp);
+        var seBase = netP * 0.9235;
+        var ss = Math.min(seBase, 184500) * 0.124;
+        var med = seBase * 0.029 + Math.max(0, seBase - (st === 'mfj' ? 250000 : 200000)) * 0.009;
+        var seTax = ss + med;
+        var seDed = seTax * 0.5;
+        var stdDed = st === 'mfj' ? 32200 : (st === 'hoh' ? 24150 : 16100);
+        var taxInc = Math.max(0, netP - seDed - stdDed);
+        var br = st === 'mfj'
+          ? [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]]
+          : (st === 'hoh'
+            ? [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
+            : [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]]);
+        var fed = 0, prev = 0;
+        for (var i = 0; i < br.length; i++) { if (taxInc > prev) { fed += (Math.min(taxInc, br[i][0]) - prev) * br[i][1]; prev = br[i][0]; } }
+        var stateTax = Math.max(0, netP - seDed) * stPct;
+        var totTax = seTax + fed + stateTax;
+        out.innerHTML = wfHero('Quarterly 1040-ES Payment (USD)', wfMoney(totTax / 4, '$') + ' / qtr', 'tax-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Self-Employment Tax (15.3%)', wfMoney(seTax, '$'), 'tax-out2') +
+            wfMetric('Federal Income Tax', wfMoney(fed, '$'), 'tax-out3') +
+            wfMetric('Net Schedule C Profit', wfMoney(netP, '$')) +
+            wfMetric('Total Est. Tax (Eff. ' + (netP > 0 ? (totTax / netP * 100).toFixed(1) : '0.0') + '%)', wfMoney(totTax, '$')) +
+          '</div><p class="text-xs text-stone-500">Includes 50% SE deduction (' + wfMoney(seDed, '$') + '). 2026 Deadlines: Apr 15, Jun 15, Sep 15, Jan 15.</p>';
+      } else if (tid === 'runway') {
+        var cash0 = Math.max(0, wfNum('sr-cash', 650000));
+        var burn = Math.max(1, wfNum('sr-burn', 62000));
+        var mrr0 = Math.max(0, wfNum('sr-mrr', 24000));
+        var g = wfNum('sr-g', 8) / 100;
+        var netBurn = burn - mrr0;
+        var zRun = netBurn <= 0 ? Infinity : cash0 / netBurn;
+        var c = cash0, m = mrr0, mo = 0, alive = false, beMo = null;
+        if (netBurn <= 0) { alive = true; beMo = 0; }
+        else {
+          for (var k = 1; k <= 120; k++) {
+            m = m * (1 + g);
+            var nb = burn - m;
+            if (nb <= 0) { alive = true; beMo = k; break; }
+            c -= nb;
+            if (c <= 0) { mo = k; break; }
+            mo = k;
+          }
+          if (!alive && c > 0) alive = true;
+        }
+        out.innerHTML = wfHero('Growth-Adjusted Runway', alive ? 'Default Alive (Break-Even Mo ' + beMo + ')' : 'Default Dead (' + mo + ' mo)', 'runway-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Monthly Net Burn', netBurn <= 0 ? 'Cash Positive' : wfMoney(netBurn), 'runway-out2') +
+            wfMetric('Zero-Growth Runway Floor', isFinite(zRun) ? zRun.toFixed(1) + ' months' : 'Infinite', 'runway-out3') +
+            wfMetric('Monthly Gross Burn', wfMoney(burn)) +
+            wfMetric('Burn Multiple (Net/MRR)', mrr0 > 0 ? Math.max(0, netBurn / mrr0).toFixed(2) + 'x' : 'N/A') +
+          '</div>';
+      } else if (tid === 'retirement') {
+        var age = Math.max(18, wfNum('fire-age', 31));
+        var port = Math.max(0, wfNum('fire-port', 85000));
+        var exp = Math.max(1000, wfNum('fire-exp', 48000));
+        var save = Math.max(0, wfNum('fire-save', 2200));
+        var ret = Math.max(0.1, wfNum('fire-ret', 7)) / 100;
+        var swr = Math.max(1, wfNum('fire-swr', 4)) / 100;
+        var fireNum = exp / swr;
+        var mr = ret / 12, bal = port, mo = 0;
+        while (bal < fireNum && mo < 720) { mo++; bal = bal * (1 + mr) + save; }
+        var yrs = mo / 12;
+        out.innerHTML = wfHero('Your FIRE Number (' + (1 / swr).toFixed(0) + 'x)', wfMoney(fireNum), 'retirement-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Years to FIRE', mo >= 720 ? '60+ yrs' : yrs.toFixed(1) + ' years', 'retirement-out2') +
+            wfMetric('Projected FIRE Age', mo >= 720 ? '90+' : (age + yrs).toFixed(1) + ' yrs old', 'retirement-out3') +
+            wfMetric('Safe Monthly Passive Income', wfMoney(exp / 12) + '/mo') +
+            wfMetric('Current Progress', Math.min(100, (port / fireNum * 100)).toFixed(1) + '%') +
+          '</div>';
+      } else if (tid === 'refinance') {
+        var bal = Math.max(100, wfNum('ref-bal', 320000));
+        var r1 = Math.max(0, wfNum('ref-cur-r', 7.25)) / 12 / 100;
+        var n1 = Math.max(1, Math.round(wfNum('ref-cur-y', 24) * 12));
+        var r2 = Math.max(0, wfNum('ref-new-r', 6.00)) / 12 / 100;
+        var n2 = Math.max(1, Math.round(wfNum('ref-new-y', 20) * 12));
+        var cost = Math.max(0, wfNum('ref-cost', 5200));
+        var p1 = r1 > 0 ? (bal * r1 * Math.pow(1 + r1, n1)) / (Math.pow(1 + r1, n1) - 1) : bal / n1;
+        var p2 = r2 > 0 ? (bal * r2 * Math.pow(1 + r2, n2)) / (Math.pow(1 + r2, n2) - 1) : bal / n2;
+        var mSave = p1 - p2;
+        var int1 = p1 * n1 - bal, int2 = p2 * n2 - bal;
+        var netLife = int1 - (int2 + cost);
+        var beMo = mSave > 0 ? Math.ceil(cost / mSave) : null;
+        out.innerHTML = wfHero('Refinance Break-Even Point', beMo ? beMo + ' months (' + (beMo / 12).toFixed(1) + ' yrs)' : 'Higher Monthly Payment', 'refinance-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Current vs. New P&I', wfMoney(p1) + ' → ' + wfMoney(p2), 'refinance-out2') +
+            wfMetric('Monthly Cash-Flow Change', (mSave >= 0 ? '+' : '') + wfMoney(mSave) + '/mo', 'refinance-out3') +
+            wfMetric('Net Lifetime Savings (After Costs)', (netLife >= 0 ? '+' : '') + wfMoney(netLife)) +
+            wfMetric('Remaining vs. New Interest', wfMoney(int1) + ' vs ' + wfMoney(int2)) +
+          '</div>';
+      } else if (tid === 'rental') {
+        var price = Math.max(1000, wfNum('ren-price', 300000));
+        var downPct = Math.max(0, Math.min(100, wfNum('ren-down', 25))) / 100;
+        var close = Math.max(0, wfNum('ren-close', 9000));
+        var rent = Math.max(0, wfNum('ren-rent', 2650));
+        var vac = Math.max(0, Math.min(80, wfNum('ren-vac', 6))) / 100;
+        var opex = Math.max(0, wfNum('ren-exp', 820));
+        var mr = Math.max(0, wfNum('ren-rate', 6.75)) / 12 / 100;
+        var loan = price * (1 - downPct);
+        var cashIn = price * downPct + close;
+        var pmt = loan > 0 ? (mr > 0 ? (loan * mr * Math.pow(1 + mr, 360)) / (Math.pow(1 + mr, 360) - 1) : loan / 360) : 0;
+        var annNoi = (rent * (1 - vac) - opex) * 12;
+        var capRate = (annNoi / price) * 100;
+        var annCf = annNoi - pmt * 12;
+        var coc = cashIn > 0 ? (annCf / cashIn) * 100 : 0;
+        out.innerHTML = wfHero('Cap Rate / Cash-on-Cash ROI', capRate.toFixed(2) + '% Cap  •  ' + coc.toFixed(2) + '% CoC', 'rental-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Annual NOI', wfMoney(annNoi), 'rental-out2') +
+            wfMetric('Monthly Net Cash Flow', (annCf >= 0 ? '+' : '') + wfMoney(annCf / 12) + '/mo', 'rental-out3') +
+            wfMetric('Monthly Mortgage (30-Yr)', wfMoney(pmt)) +
+            wfMetric('Total Cash Invested', wfMoney(cashIn)) +
+          '</div>';
+      } else if (tid === 'emergency') {
+        var exp = Math.max(100, wfNum('em-exp', 3200));
+        var tgtMo = Math.max(1, wfNum('em-mo', 6));
+        var cur = Math.max(0, wfNum('em-cur', 4500));
+        var add = Math.max(0, wfNum('em-add', 800));
+        var apy = Math.max(0, wfNum('em-apy', 4.25)) / 100;
+        var target = exp * tgtMo;
+        var gap = Math.max(0, target - cur);
+        var bal = cur, mo = 0, mr = Math.pow(1 + apy, 1/12) - 1;
+        while (bal < target && mo < 600 && (add > 0 || (bal > 0 && mr > 0))) { mo++; bal = bal * (1 + mr) + add; }
+        out.innerHTML = wfHero('Emergency Fund Target (' + tgtMo + ' Mo)', wfMoney(target), 'emergency-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Remaining Shortfall', wfMoney(gap), 'emergency-out2') +
+            wfMetric('Time to Full Target', gap <= 0 ? 'Fully Funded!' : (mo >= 600 ? '50+ yrs' : mo + ' months'), 'emergency-out3') +
+            wfMetric('Current Runway Covered', (cur / exp).toFixed(1) + ' months') +
+            wfMetric('Est. Annual HYSA Interest at Goal', wfMoney(target * apy) + '/yr') +
+          '</div>';
+      } else if (tid === 'nrr') {
+        var st = Math.max(1, wfNum('nrr-start', 100000));
+        var ex = Math.max(0, wfNum('nrr-exp', 22000));
+        var co = Math.max(0, wfNum('nrr-con', 4000));
+        var ch = Math.max(0, wfNum('nrr-ch', 7000));
+        var yoy = wfNum('nrr-yoy', 36);
+        var fcf = wfNum('nrr-fcf', 8);
+        var nrr = ((st + ex - co - ch) / st) * 100;
+        var grr = Math.max(0, ((st - co - ch) / st) * 100);
+        var r40 = yoy + fcf;
+        out.innerHTML = wfHero('Net Revenue Retention (NRR)', nrr.toFixed(1) + '%', 'nrr-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Gross Revenue Retention (GRR)', grr.toFixed(1) + '%', 'nrr-out2') +
+            wfMetric('Rule of 40 Score', r40.toFixed(1) + '% (' + (r40 >= 40 ? 'Passes ≥40%' : 'Below 40%') + ')', 'nrr-out3') +
+            wfMetric('Ending Cohort MRR', wfMoney(st + ex - co - ch)) +
+            wfMetric('Net Expansion / Churn', ((ex - co - ch) >= 0 ? '+' : '') + wfMoney(ex - co - ch)) +
+          '</div>';
+      } else if (tid === 'inflation') {
+        var amt = Math.max(0, wfNum('inf-amt', 100000));
+        var ir = Math.max(0, wfNum('inf-r', 3.2)) / 100;
+        var yrs = Math.max(1, wfNum('inf-y', 15));
+        var realVal = amt / Math.pow(1 + ir, yrs);
+        var futureEq = amt * Math.pow(1 + ir, yrs);
+        var lossPct = amt > 0 ? ((amt - realVal) / amt) * 100 : 0;
+        out.innerHTML = wfHero('Future Purchasing Power (Today\'s Dollars)', wfMoney(realVal), 'inflation-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Cumulative Purchasing Power Lost', lossPct.toFixed(1) + '%', 'inflation-out2') +
+            wfMetric('Future Nominal Amount Needed', wfMoney(futureEq), 'inflation-out3') +
+            wfMetric('Dollar Value Eroded', '-' + wfMoney(amt - realVal)) +
+            wfMetric('Cumulative Inflation Factor', (Math.pow(1 + ir, yrs)).toFixed(2) + 'x') +
+          '</div>';
+      } else if (tid === 'capgains') {
+        var buy = Math.max(0, wfNum('cg-buy', 30000));
+        var sell = Math.max(0, wfNum('cg-sell', 50000));
+        var hold = wfStr('cg-hold', 'long');
+        var fst = wfStr('cg-st', 'single');
+        var ord = Math.max(0, wfNum('cg-inc', 95000));
+        var gain = sell - buy;
+        var fedTax = 0, niit = 0;
+        if (gain > 0) {
+          if (hold === 'long') {
+            var b0 = fst === 'mfj' ? 98900 : (fst === 'hoh' ? 66200 : 49450);
+            var b15 = fst === 'mfj' ? 613700 : (fst === 'hoh' ? 579600 : 545500);
+            var rem = gain, cursor = ord;
+            if (cursor < b0) { var z = Math.min(rem, b0 - cursor); rem -= z; cursor += z; }
+            if (rem > 0 && cursor < b15) { var m15 = Math.min(rem, b15 - cursor); fedTax += m15 * 0.15; rem -= m15; cursor += m15; }
+            if (rem > 0) { fedTax += rem * 0.20; }
+          } else {
+            var br = fst === 'mfj'
+              ? [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]]
+              : [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]];
+            function ordTax(inc) { var tx = 0, pr = 0; for (var j=0;j<br.length;j++){ if(inc>pr){ tx += (Math.min(inc, br[j][0])-pr)*br[j][1]; pr=br[j][0]; } } return tx; }
+            fedTax = ordTax(ord + gain) - ordTax(ord);
+          }
+          var niitTh = fst === 'mfj' ? 250000 : 200000;
+          var niitBase = Math.min(gain, Math.max(0, (ord + gain) - niitTh));
+          niit = niitBase * 0.038;
+        }
+        var totTax = fedTax + niit;
+        var eff = gain > 0 ? (totTax / gain) * 100 : 0;
+        out.innerHTML = wfHero('Estimated Federal Capital Gains Tax', gain <= 0 ? '$0.00 (Capital Loss)' : wfMoney(totTax, '$'), 'capgains-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Realized Gain / Loss', (gain >= 0 ? '+' : '') + wfMoney(gain, '$'), 'capgains-out2') +
+            wfMetric('Net After-Tax Profit', wfMoney(gain - totTax, '$'), 'capgains-out3') +
+            wfMetric('Effective Tax on Gain', eff.toFixed(1) + '% (' + (hold === 'long' ? 'Long-Term' : 'Short-Term') + ')') +
+            wfMetric('3.8% NIIT Surtax', wfMoney(niit, '$')) +
+          '</div>';
+      } else if (tid === 'rentvsbuy') {
+        var price = Math.max(50000, wfNum('rvb-price', 450000));
+        var downPct = Math.max(3, Math.min(80, wfNum('rvb-down', 20))) / 100;
+        var mRate = Math.max(0.1, wfNum('rvb-rate', 6.5)) / 12 / 100;
+        var appRate = Math.max(0, wfNum('rvb-app', 3.5)) / 100;
+        var rent0 = Math.max(100, wfNum('rvb-rent', 2400));
+        var rInf = Math.max(0, wfNum('rvb-rinf', 3.0)) / 100;
+        var invRate = Math.max(0, wfNum('rvb-inv', 8.0)) / 12 / 100;
+        var yrs = Math.max(1, Math.min(30, Math.round(wfNum('rvb-yrs', 10))));
+
+        var downAmt = price * downPct;
+        var buyClose = price * 0.03;
+        var loanBal = price - downAmt;
+        var pmt = (loanBal * mRate * Math.pow(1 + mRate, 360)) / (Math.pow(1 + mRate, 360) - 1);
+
+        var homeVal = price;
+        var curRent = rent0;
+        var renterPort = downAmt + buyClose;
+        var totalBuyOut = downAmt + buyClose;
+        var totalRentOut = 0;
+
+        for (var m = 1; m <= yrs * 12; m++) {
+          var intr = loanBal * mRate;
+          var prin = Math.min(loanBal, pmt - intr);
+          loanBal = Math.max(0, loanBal - prin);
+          var propTaxMaintIns = (homeVal * 0.025) / 12;
+          var monthlyBuyCost = pmt + propTaxMaintIns;
+          totalBuyOut += monthlyBuyCost;
+          totalRentOut += curRent;
+
+          var diff = monthlyBuyCost - curRent;
+          renterPort = renterPort * (1 + invRate) + diff;
+          if (m % 12 === 0) {
+            homeVal = homeVal * (1 + appRate);
+            curRent = curRent * (1 + rInf);
+          }
+        }
+        var sellCosts = homeVal * 0.06;
+        var buyerNetWorth = homeVal - loanBal - sellCosts;
+        var diffNw = buyerNetWorth - renterPort;
+        var verdict = diffNw >= 0
+          ? 'BUYING WINS by +' + wfMoney(diffNw)
+          : 'RENT & INVEST WINS by +' + wfMoney(Math.abs(diffNw));
+
+        out.innerHTML = wfHero(yrs + '-Year Net Worth Verdict', verdict, 'rentvsbuy-out1') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            wfMetric('Buyer Net Equity (After 6% Sale)', wfMoney(buyerNetWorth), 'rentvsbuy-out2') +
+            wfMetric('Renter Invested Portfolio', wfMoney(renterPort), 'rentvsbuy-out3') +
+            wfMetric('Est. Year-' + yrs + ' Home Value', wfMoney(homeVal)) +
+            wfMetric('Monthly Mortgage P&I', wfMoney(pmt) + '/mo') +
+          '</div>' +
+          '<p class="text-xs text-stone-500">Assumes 3% buyer closing costs, 2.5%/yr combined property tax + insurance + 1% maintenance, and 6% agent/closing sale fee.</p>';
+      }
+    }
+
+
+    
+
+  window.calcRealWorkspace = calcRealWorkspace;
+  window.wfAddInvRow = wfAddInvRow;
+  window.wfRemoveInvRow = wfRemoveInvRow;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var mount = document.getElementById('wf-embedded-calc');
+    if (!mount) return;
+    var tid = mount.getAttribute('data-tool');
+    if (tid && EMBED_TEMPLATES[tid]) {
+      mount.innerHTML = EMBED_TEMPLATES[tid];
+      calcRealWorkspace(tid);
+    }
+  });
+})();
