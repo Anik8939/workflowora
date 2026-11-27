@@ -147,8 +147,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </a>
 <nav aria-label="Page Navigation" class="hidden lg:flex items-center gap-1 shrink-0 whitespace-nowrap">
-<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/" id="sub-nav-tools">All Tools (14)</a>
-<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/#popular-guides-section" id="sub-nav-guides">Guides (12)</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/" id="sub-nav-tools">All Tools (20)</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/#popular-guides-section" id="sub-nav-guides">Guides (20)</a>
 <a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/#global-hub-comparator-section" id="sub-nav-global">Global Tax</a>
 <a class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-terracotta hover:bg-orange-50 transition whitespace-nowrap shrink-0" href="/#feature-request-section" id="sub-nav-request">💡 Request Tool</a>
 <a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/about-us.html" id="sub-nav-about">About</a>
@@ -165,7 +165,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <option value="pt">🇧🇷 PT</option>
 </select>
 <button aria-label="Toggle Dark Mode" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-bold text-charcoal transition whitespace-nowrap shrink-0" id="dark-mode-btn" onclick="toggleDarkMode()" type="button">🌙 Dark</button>
-<a class="hidden sm:inline-flex btn-coral px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 no-underline" href="/" id="sub-nav-cta">All 14 Tools →</a>
+<a class="hidden sm:inline-flex btn-coral px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 no-underline" href="/" id="sub-nav-cta">All 20 Tools →</a>
 </div>
 </div>
 </header>
@@ -192,12 +192,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <li class="text-xs sm:text-sm text-stone-700 leading-relaxed">On a 5.00% savings account, daily compounding raises effective yield to 5.127% APY; on a 24.00% credit card, daily compounding raises effective annual cost to 27.115% APY.</li>
 <li class="text-xs sm:text-sm text-stone-700 leading-relaxed">For US mortgages, disclosed APR also folds upfront origination fees and discount points into an annualized comparison rate.</li></ul>
 </div>
-
 <nav aria-label="Table of contents" class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200">
 <div class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">In This Guide</div>
 <ol class="list-decimal pl-5 space-y-1"><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-1">Why Banks Advertise APY on Savings Accounts and APR on Loans</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-2">Exact Formula Converting APR to APY</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-3">Worked Examples: Same Rate, Different Compounding Frequencies</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-4">APR-to-APY Conversion Table Across Common Rates</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-5">Mortgage APR Note: Fees Folded Into the Rate</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-6">Continuous vs. Discrete Compounding: Where Diminishing Returns Kick In</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-7">How Inflation Changes Real Yield (Nominal vs. Real APY)</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-8">Editorial Verification &amp; Authoritative Sources</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-9">Frequently Asked Questions</a></li><li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-10">Continue Reading</a></li></ol>
 </nav>
-
 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-1">Why Banks Advertise APY on Savings Accounts and APR on Loans</h2>
 <p class="text-sm sm:text-base text-stone-700 leading-relaxed">Open any banking comparison page and you will notice an unmistakable pattern: high-yield savings accounts and certificates of deposit headline their <strong>APY (Annual Percentage Yield)</strong>, whereas credit cards, auto loans, and mortgages headline their <strong>APR (Annual Percentage Rate)</strong>. That split is not accidental. Because APY includes the effect of intra-year compounding, APY is always equal to or higher than APR—making deposit rates look larger and borrowing rates look smaller.</p>
 <p class="text-sm sm:text-base text-stone-700 leading-relaxed">Understanding the exact mathematical bridge between nominal APR and effective APY prevents costly miscalculations when comparing two savings accounts with different compounding intervals or evaluating the true annual cost of a high-interest credit line.</p>
@@ -236,7 +234,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-5">Mortgage APR Note: Fees Folded Into the Rate</h2>
 <p class="text-sm sm:text-base text-stone-700 leading-relaxed">In US mortgage disclosures (under the Truth in Lending Act), <strong>Mortgage APR</strong> is slightly different from the note interest rate: it rolls origination fees, discount points, and certain closing costs into an annualized percentage so borrowers can compare two lenders on an apples-to-apples basis. A 6.25% note rate with $6,000 in lender points might show a 6.52% APR—signaling that the lower headline rate costs more upfront if you plan to sell or refinance within five years.</p>
-
 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-6">Continuous vs. Discrete Compounding: Where Diminishing Returns Kick In</h2>
 <p class="text-sm sm:text-base text-stone-700 leading-relaxed">Savers sometimes wonder whether an account compounding daily is dramatically superior to one compounding monthly—or if continuous compounding (<code>e^r − 1</code>) creates a windfall. Mathematically, compounding gains converge rapidly as frequency rises. At an 8.00% nominal rate, jumping from annual (8.000% APY) to monthly (8.300% APY) adds 0.30 percentage points, whereas jumping from monthly to daily (8.328% APY) adds less than 0.03 percentage points, and continuous compounding tops out at 8.329%.</p>
 <p class="text-sm sm:text-base text-stone-700 leading-relaxed">The practical takeaway is clear: never chase a lower nominal rate just because it advertises daily compounding. A 5.15% APY account compounding monthly always outperforms a 4.95% APY account compounding daily.</p>
@@ -258,7 +255,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <ul class="list-disc pl-5 space-y-1 text-xs"> <li><a class="text-terracottaDark hover:underline font-medium" href="https://www.consumerfinance.gov/rules-policy/regulations/1030/" rel="noopener noreferrer" target="_blank">Consumer Financial Protection Bureau (CFPB) — Truth in Savings (Regulation DD) APY Rules</a></li>
 <li><a class="text-terracottaDark hover:underline font-medium" href="https://www.fdic.gov/resources/deposit-insurance/" rel="noopener noreferrer" target="_blank">FDIC — Deposit Insurance &amp; Savings Account Basics</a></li></ul>
 </section>
-
 <section class="space-y-3 pt-4 border-t border-stone-200">
 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal" id="sec-9">Frequently Asked Questions</h2>
 <div class="space-y-3"><details class="p-4 rounded-2xl bg-stone-50 border border-stone-200 group">
@@ -318,7 +314,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <span class="font-display font-extrabold text-lg text-charcoal">WorkFlowora.com</span>
 </div>
 <p class="text-xs text-stone-500 leading-relaxed">
-          14 free browser-based financial, business, SaaS, and productivity calculators paired with 12 in-depth mathematical guides. 100% client-side privacy.
+          20 free browser-based financial, business, SaaS, and productivity calculators paired with 20 in-depth mathematical guides. 100% client-side privacy.
         </p>
 </div>
 <div>
@@ -348,7 +344,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <li><a class="hover:text-terracotta" href="/contact-us.html">Contact &amp; Support</a></li>
 <li><a class="hover:text-terracotta" href="/privacy-policy.html">Privacy Policy &amp; Cookies</a></li>
 <li><a class="hover:text-terracotta" href="/terms-and-conditions.html">Terms &amp; Conditions</a></li>
-<li><a class="hover:text-terracotta" href="/disclaimer.html">Financial &amp; Legal Disclaimer</a></li>
+<li><a class="hover:text-terracotta" href="/financial-glossary.html">Formula Glossary (24 Terms)</a></li><li><a class="hover:text-terracotta" href="/editorial-policy.html">Editorial &amp; Verification Policy</a></li><li><a class="hover:text-terracotta" href="/disclaimer.html">Financial &amp; Legal Disclaimer</a></li>
 </ul>
 </div>
 </div>
@@ -369,12 +365,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       syncDarkBtn();
     }
     var SUB_UI_I18N = {
-      en: { tag: 'Free Online Calculators & Smart Work Tools', tools: 'All Tools (14)', guides: 'Guides (12)', global: 'Global Tax', req: '💡 Request Tool', about: 'About', contact: 'Contact', cta: 'All 14 Tools \u2192' },
-      de: { tag: 'Kostenlose Online-Rechner & Smarte Business-Tools', tools: 'Tools (14)', guides: 'Guides (12)', global: 'Steuern', req: '💡 Tool wünschen', about: 'Über uns', contact: 'Kontakt', cta: 'Alle 14 Tools \u2192' },
-      fr: { tag: 'Calculateurs en Ligne Gratuits & Outils Pro', tools: 'Outils (14)', guides: 'Guides (12)', global: 'Fiscalité', req: '💡 Suggérer', about: 'À Propos', contact: 'Contact', cta: 'Les 14 Outils \u2192' },
-      es: { tag: 'Calculadoras Online Gratis y Herramientas', tools: 'Herramientas (14)', guides: 'Guías (12)', global: 'Impuestos', req: '💡 Sugerir', about: 'Nosotros', contact: 'Contacto', cta: '14 Herramientas \u2192' },
-      ja: { tag: '無料の金融・ビジネス計算ツール＆実践ガイド', tools: '全ツール (14)', guides: 'ガイド (12)', global: '世界税制', req: '💡 リクエスト', about: '運営情報', contact: 'お問い合わせ', cta: '全32ツール \u2192' },
-      pt: { tag: 'Calculadoras Online Gratuitas e Ferramentas', tools: 'Ferramentas (14)', guides: 'Guias (12)', global: 'Impostos', req: '💡 Sugerir', about: 'Sobre', contact: 'Contato', cta: '14 Ferramentas \u2192' }
+      en: { tag: 'Free Online Calculators & Smart Work Tools', tools: 'All Tools (20)', guides: 'Guides (20)', global: 'Global Tax', req: '💡 Request Tool', about: 'About', contact: 'Contact', cta: 'All 20 Tools \u2192' },
+      de: { tag: 'Kostenlose Online-Rechner & Smarte Business-Tools', tools: 'Tools (20)', guides: 'Guides (20)', global: 'Steuern', req: '💡 Tool wünschen', about: 'Über uns', contact: 'Kontakt', cta: 'Alle 20 Tools \u2192' },
+      fr: { tag: 'Calculateurs en Ligne Gratuits & Outils Pro', tools: 'Outils (20)', guides: 'Guides (20)', global: 'Fiscalité', req: '💡 Suggérer', about: 'À Propos', contact: 'Contact', cta: 'Les 20 Outils \u2192' },
+      es: { tag: 'Calculadoras Online Gratis y Herramientas', tools: 'Herramientas (20)', guides: 'Guías (20)', global: 'Impuestos', req: '💡 Sugerir', about: 'Nosotros', contact: 'Contacto', cta: '20 Herramientas \u2192' },
+      ja: { tag: '無料の金融・ビジネス計算ツール＆実践ガイド', tools: '全ツール (20)', guides: 'ガイド (20)', global: '世界税制', req: '💡 リクエスト', about: '運営情報', contact: 'お問い合わせ', cta: '全32ツール \u2192' },
+      pt: { tag: 'Calculadoras Online Gratuitas e Ferramentas', tools: 'Ferramentas (20)', guides: 'Guias (20)', global: 'Impostos', req: '💡 Sugerir', about: 'Sobre', contact: 'Contato', cta: '20 Ferramentas \u2192' }
     };
     function setSubpageLanguage(lang) {
       if (!SUB_UI_I18N[lang]) lang = 'en';
@@ -391,16 +387,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       setSubpageLanguage('en');
     });
   </script>
-
 <!-- Lightweight GDPR / AdSense Cookie Transparency Banner -->
-<div id="wf-cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 clean-card p-4 bg-white border border-stone-300 shadow-xl hidden no-print" role="dialog" aria-label="Cookie preferences">
-  <p class="text-xs text-stone-700 leading-relaxed">
-    <strong>Privacy &amp; Cookies:</strong> All WorkFlowora calculators run 100% locally in your browser. We use essential storage for theme/language preferences and Google AdSense / Tag Manager cookies to keep this site free. See our <a href="/privacy-policy.html" class="text-terracottaDark underline font-semibold">Privacy Policy</a>.
+<div aria-label="Cookie preferences" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 clean-card p-4 bg-white border border-stone-300 shadow-xl hidden no-print" id="wf-cookie-banner" role="dialog">
+<p class="text-xs text-stone-700 leading-relaxed">
+<strong>Privacy &amp; Cookies:</strong> All WorkFlowora calculators run 100% locally in your browser. We use essential storage for theme/language preferences and Google AdSense / Tag Manager cookies to keep this site free. See our <a class="text-terracottaDark underline font-semibold" href="/privacy-policy.html">Privacy Policy</a>.
   </p>
-  <div class="flex items-center gap-2 mt-3">
-    <button type="button" onclick="wfSetCookieConsent('accepted')" class="btn-coral px-3.5 py-1.5 text-xs">Accept All</button>
-    <button type="button" onclick="wfSetCookieConsent('essential')" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-bold text-charcoal">Essential Only</button>
-  </div>
+<div class="flex items-center gap-2 mt-3">
+<button class="btn-coral px-3.5 py-1.5 text-xs" onclick="wfSetCookieConsent('accepted')" type="button">Accept All</button>
+<button class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-bold text-charcoal" onclick="wfSetCookieConsent('essential')" type="button">Essential Only</button>
+</div>
 </div>
 <script>
 (function(){
@@ -417,6 +412,5 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   };
 })();
 </script>
-
 </body>
 </html>
