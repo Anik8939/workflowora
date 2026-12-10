@@ -1,15 +1,15 @@
 # WorkFlowora (https://www.workflowora.com)
 
-> Independent suite of 24 client-side financial, mortgage, SaaS, e-commerce, real estate, freelance, and 2026 US tax calculators paired with 24 original worked-example methodology guides and a 24-term Formula Glossary.
+> Independent suite of 25 client-side financial, mortgage, SaaS, e-commerce, real estate, freelance, and 2026 US tax calculators paired with 25 original worked-example methodology guides and a 24-term Formula Glossary.
 
 ## Core Reference Pages
-- [Homepage & 24 Interactive Calculators](https://www.workflowora.com/)
+- [Homepage & 25 Interactive Calculators](https://www.workflowora.com/)
 - [Free Finance, Freelance & SaaS Templates Vault (CSV, Email Scripts & Checklists)](https://www.workflowora.com/free-templates-vault.html)
 - [Financial, SaaS & Tax Formula Glossary (24 Terms)](https://www.workflowora.com/financial-glossary.html)
 - [Editorial & Quantitative Verification Policy](https://www.workflowora.com/editorial-policy.html)
 - [About WorkFlowora](https://www.workflowora.com/about-us.html)
 
-## 24 Original Methodology Guides (Each With Live Embedded Calculator)
+## 25 Original Methodology Guides (Each With Live Embedded Calculator)
 - [50 30 20 Budget Rule Monthly Salary Guide](https://www.workflowora.com/50-30-20-budget-rule-monthly-salary-guide.html)
 - [Apr Vs Apy Interest Rate Difference Guide](https://www.workflowora.com/apr-vs-apy-interest-rate-difference-guide.html)
 - [Break Even Roas Formula Calculator Guide](https://www.workflowora.com/break-even-roas-formula-calculator-guide.html)
@@ -34,3 +34,4 @@
 - [Quit W2 Go Freelance Readiness Guide 2026](https://www.workflowora.com/quit-w2-go-freelance-readiness-guide-2026.html)
 - [S Corp Vs Llc Self Employment Tax Savings Guide 2026](https://www.workflowora.com/s-corp-vs-llc-self-employment-tax-savings-guide-2026.html)
 - [100K Salary After Tax Dubai Austin London Berlin 2026](https://www.workflowora.com/100k-salary-after-tax-dubai-austin-london-berlin-2026.html)
+- [Presentation Word Count By Minutes 5 10 12 15 20 Min Guide](https://www.workflowora.com/presentation-word-count-by-minutes-5-10-12-15-20-min-guide.html)
