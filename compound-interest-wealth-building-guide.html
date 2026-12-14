@@ -27,6 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta content="https://www.workflowora.com/guide-2.jpg" property="og:image"/>
 <meta content="article" property="og:type"/>
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/css/workflowora-atelier.css"/>
 <script>
     tailwind.config = {
       theme: {
@@ -48,7 +49,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
 <script>
     try {
-      if (localStorage.getItem('wf_dark_mode') === '1') {
+      if (localStorage.getItem('wf_dark_mode') === '1' || !('wf_dark_mode' in localStorage)) {
         document.documentElement.classList.add('dark-mode');
       }
     } catch (e) {}
@@ -177,7 +178,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div>
 <div class="flex items-center gap-1.5">
 <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-charcoal">WorkFlowora</span>
-<span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-terracottaDark font-bold text-[10px] uppercase tracking-wider">PRO</span>
+<span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-terracottaDark font-bold text-[10px] uppercase tracking-wider">STUDIO</span>
 </div>
 <span class="hidden 2xl:block text-[11px] text-stone-500" id="sub-brand-tag">Free Online Calculators &amp; Smart Work Tools</span>
 </div>

@@ -201,7 +201,7 @@ var TOOLS_DIRECTORY = [
   },
   {
     "id": "houseafford",
-    "cat": "Money & Finance",
+    "cat": "Money & Business",
     "icon": "🏡",
     "badge": "28/36 DTI",
     "title": "Home Affordability & 28/36 DTI Stress-Test",

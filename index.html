@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
@@ -9,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TSRSH3VS');</script>
 <!-- End Google Tag Manager -->
 <meta content="ca-pub-8731058976498303" name="google-adsense-account"/>
-<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731058976498303"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731058976498303"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23EA580C'/%3E%3Cpath d='M12 22L22 46L32 26L42 46L52 22' stroke='white' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4.5' fill='%23FDE047'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
@@ -42,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="/assets/css/workflowora-atelier.css"/>
+<link href="/assets/css/workflowora-atelier.css" rel="stylesheet"/>
 <script>
     tailwind.config = {
       theme: {
@@ -96,7 +97,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="min-h-screen flex flex-col">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-TSRSH3VS" style="display:none;visibility:hidden" width="0"></iframe></noscript>
-
 <!-- Modern Obsidian Header -->
 <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0A0A0E]/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors">
 <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
@@ -121,14 +121,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" href="#craft-saas">02 / SaaS</a>
 <a class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" href="#craft-tax">03 / Tax</a>
 <a class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" href="#craft-daily">04 / Daily</a>
-<button class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" id="nav-btn-global" onclick="scrollToSection('global-hub-comparator-section')" type="button">Global Tax</button>
+<button class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" id="nav-btn-global" onclick="openToolWorkspace('remoteoffer')" type="button">Global Tax</button>
 <a class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" href="/about-us.html">About</a>
 <a class="px-3 py-1.5 rounded-xl text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition" href="/contact-us.html">Contact</a>
 </nav>
 <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
 <label class="sr-only" for="global-lang-select">Select Language</label>
 <select aria-label="Language Selector" class="px-2.5 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-bold text-charcoal dark:text-stone-200 cursor-pointer" id="global-lang-select" onchange="setGlobalLanguage(this.value)">
-<option selected value="en">🇺🇸 EN</option>
+<option selected="" value="en">🇺🇸 EN</option>
 <option value="de">🇩🇪 DE</option>
 <option value="fr">🇫🇷 FR</option>
 <option value="es">🇪🇸 ES</option>
@@ -151,11 +151,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 </header>
-
 <main class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-12">
 <!-- VIEW A: HOME DIRECTORY -->
 <div class="space-y-12" id="main-home-view">
-
 <!-- Hero Showcase Section -->
 <section class="space-y-6">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center atelier-card p-6 sm:p-10">
@@ -170,20 +168,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed" id="hero-sub-text">
   Run instant client-side calculations for <strong>Loan EMI, Compound Interest, SaaS LTV:CAC, Break-Even ROAS, 1099 Self-Employment Tax, Startup Runway</strong>, and <strong>FIRE Retirement</strong> paired with 26 long-form mathematical guides.
 </p>
-
 <!-- Search Input -->
 <div class="relative max-w-2xl pt-1">
 <input aria-label="Search calculators" class="w-full p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/80 border-2 border-stone-200 dark:border-stone-800 focus:border-terracotta focus:outline-none text-sm sm:text-base font-medium text-charcoal dark:text-stone-100" id="tool-search-input" oninput="renderToolCards()" placeholder="Search all 26 real calculators (e.g., Loan, Compound, ROAS, DTI, Salary, Tax)..." type="search"/>
 </div>
-
 <!-- Quick Search Chips -->
 <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
 <span class="text-stone-400">Popular Chips:</span>
-<button onclick="document.getElementById('tool-search-input').value='Loan'; renderToolCards();" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition">Loan EMI</button>
-<button onclick="document.getElementById('tool-search-input').value='Tax'; renderToolCards();" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition">1099 Tax</button>
-<button onclick="document.getElementById('tool-search-input').value='SaaS'; renderToolCards();" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition">SaaS LTV</button>
-<button onclick="document.getElementById('tool-search-input').value='ROAS'; renderToolCards();" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition">ROAS Margin</button>
-<button onclick="document.getElementById('tool-search-input').value='FIRE'; renderToolCards();" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition">FIRE Retirement</button>
+<button class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition" onclick="document.getElementById('tool-search-input').value='Loan'; renderToolCards();">Loan EMI</button>
+<button class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition" onclick="document.getElementById('tool-search-input').value='Tax'; renderToolCards();">1099 Tax</button>
+<button class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition" onclick="document.getElementById('tool-search-input').value='SaaS'; renderToolCards();">SaaS LTV</button>
+<button class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition" onclick="document.getElementById('tool-search-input').value='ROAS'; renderToolCards();">ROAS Margin</button>
+<button class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:border-orange-500 border border-transparent transition" onclick="document.getElementById('tool-search-input').value='FIRE'; renderToolCards();">FIRE Retirement</button>
 </div>
 </div>
 <div class="lg:col-span-5">
@@ -192,7 +188,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 </div>
-
 <!-- Category Filter Buttons -->
 <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
 <button class="cat-filter-btn cat-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-cat="all" onclick="setCategoryFilter('all')" type="button">
@@ -209,21 +204,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </button>
 </div>
 </section>
-
 <!-- AdSense Top Banner Slot -->
 <div class="adsense-unit-container">
 <span class="adsense-label">Advertisement</span>
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-8731058976498303"
-     data-ad-slot="auto"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
+<ins class="adsbygoogle" data-ad-client="ca-pub-8731058976498303" data-ad-format="auto" data-ad-slot="auto" data-full-width-responsive="true" style="display:block"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
-
 <!-- CRAFT SECTION 01: WEALTH & MORTGAGE -->
-<section id="craft-wealth" class="space-y-4">
+<section class="space-y-4" id="craft-wealth">
 <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
 <div class="flex items-center gap-3">
 <span class="craft-badge">01 / WEALTH &amp; MORTGAGE</span>
@@ -232,8 +220,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <span class="text-xs font-mono text-stone-500">9 Tools Available</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start" id="tools-grid-container">
-
-<!-- Loan EMI -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -245,11 +231,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/loan-emi-calculation-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('loan')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('loan')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Compound Interest -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -261,11 +245,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/compound-interest-wealth-building-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('compound')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('compound')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- DTI Calculator -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -273,31 +255,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <span class="craft-badge">Approval</span>
 </div>
 <h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Debt-to-Income (DTI 28/36)</h3>
-<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Check Front-End housing DTI (28%) and Back-End total debt (36% / 43% QM thresholds).</p>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Check Front-End housing DTI (28%) and Back-End total debt (36% / 45% Fannie Mae limits).</p>
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/debt-to-income-ratio-dti-mortgage-approval-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('dti')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('dti')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- 400k House Affordability -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
 <span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🏡</span>
 <span class="craft-badge">Housing</span>
 </div>
-<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">400k House Affordability Calculator</h3>
-<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate salary requirements for a $400k house under 2026 interest rates and DTI rules.</p>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">$400k House Affordability &amp; DTI</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Stress-test salary requirements for a $400k house under 2026 rates, PITI, PMI, and 28/36 DTI.</p>
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/afford-400k-house-on-95k-salary-dti-guide-2026.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('house400k')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('houseafford')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- FIRE Retirement -->
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">⚖️</span>
+<span class="craft-badge">10-Yr Model</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Rent vs. Buy 10-Year Net Worth</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Compare 10-year home equity against renting and investing the down payment at 7%.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/rent-vs-buy-10-year-net-worth-guide-2026.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('rentvsbuy')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🔄</span>
+<span class="craft-badge">Refinance</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Mortgage Refinance Break-Even</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Compute exact break-even months and lifetime savings after refinance closing costs.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/mortgage-refinance-break-even-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('refinance')" type="button">Open Tool</button>
+</div>
+</div>
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -309,11 +315,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/fire-retirement-4-percent-safe-withdrawal-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('retirement')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('retirement')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Rental Property Cap Rate -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -325,24 +329,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/rental-property-cap-rate-cash-on-cash-roi-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('rental')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('rental')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">💳</span>
+<span class="craft-badge">Debt Trap</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Credit Card Minimum Payment Trap</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Reveal how long minimum payments take and how much interest extra payments save.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/credit-card-minimum-payment-interest-trap-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('creditpayoff')" type="button">Open Tool</button>
 </div>
 </div>
 </div>
 </section>
-
 <!-- CRAFT SECTION 02: SAAS & BUSINESS -->
-<section id="craft-saas" class="space-y-4 pt-6">
+<section class="space-y-4 pt-6" id="craft-saas">
 <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
 <div class="flex items-center gap-3">
 <span class="craft-badge">02 / SAAS &amp; BUSINESS</span>
-<h2 class="font-display font-extrabold text-xl text-charcoal dark:text-white">Growth, ROAS &amp; E-Commerce</h2>
+<h2 class="font-display font-extrabold text-xl text-charcoal dark:text-white">Growth, ROAS, Pricing &amp; Runway</h2>
 </div>
 <span class="text-xs font-mono text-stone-500">8 Tools Available</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-
-<!-- SaaS LTV:CAC -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -354,11 +369,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/customer-acquisition-cost-cac-ltv-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('cacltv')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('cacltv')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Profit Margin & ROAS -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -370,11 +383,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/break-even-roas-formula-calculator-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('margin')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('margin')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Startup Runway -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -386,24 +397,91 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/startup-cash-runway-burn-rate-default-alive-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('runway')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('runway')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">📊</span>
+<span class="craft-badge">Rule of 40</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">SaaS Net Revenue Retention (NRR)</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Benchmark expansion MRR, churn impact, and Rule of 40 investor efficiency score.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/saas-net-revenue-retention-nrr-rule-of-40-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('nrr')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🧾</span>
+<span class="craft-badge">Billing</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Invoice &amp; Late Payment Fee</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Generate clean client invoices and compute statutory late-payment interest penalties.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/late-payment-fee-interest-invoice-terms-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('invoice')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🛡️</span>
+<span class="craft-badge">Safety Net</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Emergency Fund Runway</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Size your 3-to-12-month essential-expense cash runway based on income stability.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/emergency-fund-savings-runway-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('emergency')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">📉</span>
+<span class="craft-badge">APR vs APY</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Inflation &amp; APR vs. APY Yield</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Compare nominal APR against effective APY and real inflation-adjusted purchasing power.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/apr-vs-apy-interest-rate-difference-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('inflation')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🧭</span>
+<span class="craft-badge">Career Leap</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Quit W-2 to Freelance Readiness</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate the exact freelance revenue and savings runway required to replace your W-2.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/quit-w2-go-freelance-readiness-guide-2026.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('quitw2')" type="button">Open Tool</button>
 </div>
 </div>
 </div>
 </section>
-
 <!-- CRAFT SECTION 03: TAX & FREELANCE -->
-<section id="craft-tax" class="space-y-4 pt-6">
+<section class="space-y-4 pt-6" id="craft-tax">
 <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
 <div class="flex items-center gap-3">
 <span class="craft-badge">03 / TAX &amp; FREELANCE</span>
-<h2 class="font-display font-extrabold text-xl text-charcoal dark:text-white">Self-Employment, Salary &amp; Invoices</h2>
+<h2 class="font-display font-extrabold text-xl text-charcoal dark:text-white">Self-Employment, S-Corp &amp; Global Salary</h2>
 </div>
 <span class="text-xs font-mono text-stone-500">6 Tools Available</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-
-<!-- US 1099 Tax -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -415,27 +493,65 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/us-self-employment-1099-quarterly-tax-guide-2026.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('tax')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('tax')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Freelance Rate -->
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">⚖️</span>
+<span class="craft-badge">Tax Savings</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">S-Corp vs. LLC Tax Comparator</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Compare sole-prop LLC vs. S-Corp reasonable salary splits and annual FICA tax savings.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/s-corp-vs-llc-self-employment-tax-savings-guide-2026.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('scorp')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">💎</span>
+<span class="craft-badge">Investing</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Short-Term vs. Long-Term Capital Gains</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Estimate 2026 federal capital gains tax across 0%, 15%, 20% brackets and NIIT.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/capital-gains-tax-short-term-vs-long-term-guide-2026.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('capgains')" type="button">Open Tool</button>
+</div>
+</div>
+<div class="atelier-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">🌍</span>
+<span class="craft-badge">Global Tax</span>
+</div>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">$100k Remote Tax Arbitrage</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Compare net after-tax take-home and savings across Dubai, Austin, London, and Berlin.</p>
+</div>
+<div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/100k-salary-after-tax-dubai-austin-london-berlin-2026.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('remoteoffer')" type="button">Open Tool</button>
+</div>
+</div>
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
 <span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">💼</span>
-<span class="craft-badge">Hourly</span>
+<span class="craft-badge">Hourly Rate</span>
 </div>
 <h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Freelance Hourly &amp; Day Rate</h3>
 <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate sustainable hourly and day rates from target net income, overhead, and tax buffer.</p>
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/freelance-hourly-rate-value-pricing-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('freelance')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('freelance')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Salary 50/30/20 Budget -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -447,14 +563,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/50-30-20-budget-rule-monthly-salary-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('salary')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('salary')" type="button">Open Tool</button>
 </div>
 </div>
 </div>
 </section>
-
 <!-- CRAFT SECTION 04: DAILY PRODUCTIVITY & SPEECH -->
-<section id="craft-daily" class="space-y-4 pt-6">
+<section class="space-y-4 pt-6" id="craft-daily">
 <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
 <div class="flex items-center gap-3">
 <span class="craft-badge">04 / DAILY &amp; SPEECH</span>
@@ -463,8 +578,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <span class="text-xs font-mono text-stone-500">3 Tools Available</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-
-<!-- Word & Speaking Time Counter -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -476,27 +589,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
 <a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/reading-speed-wpm-speaking-time-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('wordcount')">Open Tool</button>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('wordcount')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- Speech Pacing Guide -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
 <span class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xl">⏱️</span>
 <span class="craft-badge">Presentation</span>
 </div>
-<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Speech Pacing &amp; WPM Guide</h3>
-<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate exact target word count for 5, 10, 15, and 20-minute presentations.</p>
+<h3 class="font-display font-bold text-lg text-charcoal dark:text-white mb-2">Presentation Word-Count Planner</h3>
+<p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate exact target word counts, slide caps, and pause buffers for 5-to-45-min talks.</p>
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
-<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/speech-pacing-words-per-minute-presentation-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('speech')">Open Tool</button>
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/presentation-word-count-by-minutes-5-10-12-15-20-min-guide.html">Read Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('speechplanner')" type="button">Open Tool</button>
 </div>
 </div>
-
-<!-- BMI & TDEE Calorie -->
 <div class="atelier-card p-6 flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-3">
@@ -507,13 +616,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed mb-4">Calculate WHO BMI category, Mifflin-St Jeor BMR, and daily maintenance calories.</p>
 </div>
 <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
-<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/presentation-word-count-by-minutes-5-10-12-15-20-min-guide.html">Read Guide →</a>
-<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('bmi')">Open Tool</button>
+<a class="text-terracotta dark:text-orange-400 font-bold hover:underline" href="/speech-pacing-words-per-minute-presentation-guide.html">Speech Pacing Guide →</a>
+<button class="btn-atelier px-3 py-1 text-xs" onclick="openToolWorkspace('bmi')" type="button">Open Tool</button>
 </div>
 </div>
 </div>
 </section>
-
 <!-- E-E-A-T Transparency Methodology Section -->
 <section class="eeat-author-box space-y-4 my-10">
 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -537,33 +645,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p>Every tool links directly to a standalone article documenting full equations, worked examples, and regulatory references.</p>
 </div>
 </div>
-</section>
-
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<a class="atelier-card p-4 flex items-center justify-between no-underline" href="/free-templates-vault.html">
+<div><span class="craft-badge">FREE VAULT</span><div class="font-display font-bold text-sm text-charcoal dark:text-white mt-1.5">Free CSV Trackers, Invoice Scripts &amp; Checklists</div></div>
+<span class="text-terracotta dark:text-orange-400 font-bold text-sm">→</span>
+</a>
+<a class="atelier-card p-4 flex items-center justify-between no-underline" href="/financial-glossary.html">
+<div><span class="craft-badge">GLOSSARY</span><div class="font-display font-bold text-sm text-charcoal dark:text-white mt-1.5">Financial, SaaS &amp; Mortgage Formula Glossary</div></div>
+<span class="text-terracotta dark:text-orange-400 font-bold text-sm">→</span>
+</a>
+</div></section>
 </div>
-
 <!-- VIEW B: SINGLE TOOL WORKSPACE (DYNAMIC WORKSPACE WITH STAGE SWITCHER) -->
 <div class="hidden space-y-6" id="single-tool-view">
-
 <!-- Stage Mode Selector Bar (Interactive Stage Switcher) -->
 <div class="atelier-card p-4 flex flex-wrap items-center justify-between gap-3">
 <div class="flex items-center gap-2">
-<button onclick="showMainView('home')" class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-stone-200 transition">← Back to All 26 Tools</button>
+<button class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-stone-200 transition" onclick="showMainView('home')">← Back to All 26 Tools</button>
 <span class="craft-badge" id="tool-workspace-craft-badge">WORKSPACE</span>
 </div>
 <div class="flex items-center gap-2 text-xs font-mono">
 <span class="text-stone-400">Stage Mode:</span>
-<button onclick="setWorkspaceStage('obsidian')" class="px-3 py-1.5 rounded-xl bg-stone-900 text-white font-bold border border-stone-700 hover:border-orange-500 transition">⬛ Obsidian</button>
-<button onclick="setWorkspaceStage('ivory')" class="px-3 py-1.5 rounded-xl bg-white text-stone-900 font-bold border border-stone-300 hover:border-orange-500 transition">⬜ Ivory</button>
-<button onclick="setWorkspaceStage('grid')" class="px-3 py-1.5 rounded-xl bg-stone-900 text-orange-400 font-bold border border-orange-500/40 hover:border-orange-500 transition">📐 Grid Blueprint</button>
+<button class="px-3 py-1.5 rounded-xl bg-stone-900 text-white font-bold border border-stone-700 hover:border-orange-500 transition" onclick="setWorkspaceStage('obsidian')">⬛ Obsidian</button>
+<button class="px-3 py-1.5 rounded-xl bg-white text-stone-900 font-bold border border-stone-300 hover:border-orange-500 transition" onclick="setWorkspaceStage('ivory')">⬜ Ivory</button>
+<button class="px-3 py-1.5 rounded-xl bg-stone-900 text-orange-400 font-bold border border-orange-500/40 hover:border-orange-500 transition" onclick="setWorkspaceStage('grid')">📐 Grid Blueprint</button>
 </div>
 </div>
-
-<div id="wf-active-workspace-mount" class="stage-mode-container stage-obsidian"></div>
+<div class="stage-mode-container stage-obsidian" id="wf-active-workspace-mount"></div>
 </div>
 </main>
-
-<script defer src="/assets/js/wf-home-app.js"></script>
-
+<script defer="" src="/assets/js/wf-home-app.js"></script>
 <!-- Footer -->
 <footer class="bg-white dark:bg-[#0A0A0E] border-t border-stone-200 dark:border-stone-800 mt-16 text-stone-600 dark:text-stone-400 text-xs sm:text-sm">
 <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -611,7 +722,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   © 2026 WorkFlowora Studio (www.workflowora.com). All rights reserved. Built for fast, accurate browser-side calculation.
 </div>
 </footer>
-
 <script>
     function setWorkspaceStage(mode) {
       var m = document.getElementById('wf-active-workspace-mount');
@@ -633,7 +743,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       syncDarkBtn();
     });
 </script>
-
 <!-- GDPR / AdSense Cookie Transparency Banner -->
 <div aria-label="Cookie preferences" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 wf-cookie-banner p-5 hidden no-print" id="wf-cookie-banner" role="dialog">
 <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
