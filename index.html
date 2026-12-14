@@ -46,13 +46,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="/assets/css/workflowora-atelier.css" rel="stylesheet"/>
 <script>
     tailwind.config = {
+      darkMode: ['class', '.dark-mode'],
       theme: {
         extend: {
           colors: {
             cream: '#FAF9F6',
             charcoal: '#121217',
-            terracotta: '#EA580C',
-            terracottaDark: '#C2410C',
+            terracotta: '#C85A2B',
+            terracottaDark: '#A8461E',
             obsidian: '#0A0A0E'
           },
           fontFamily: {
@@ -190,16 +191,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <!-- Category Filter Buttons -->
 <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-<button class="cat-filter-btn cat-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-cat="all" onclick="setCategoryFilter('all')" type="button">
+<button class="cat-filter-btn cat-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition shadow-md" data-cat="all" onclick="setCategoryFilter('all')" type="button">
 <span id="cat-lbl-all">All Tools</span> (<span id="count-cat-all">26</span>)
 </button>
-<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-cat="Money &amp; Business" onclick="setCategoryFilter('Money &amp; Business')" type="button">
+<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition hover:border-orange-500" data-cat="Money &amp; Business" onclick="setCategoryFilter('Money &amp; Business')" type="button">
 💰 <span id="cat-lbl-money">Money &amp; Business</span> (<span id="count-cat-money">21</span>)
 </button>
-<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-cat="Writing &amp; WPM" onclick="setCategoryFilter('Writing &amp; WPM')" type="button">
+<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition hover:border-orange-500" data-cat="Writing &amp; WPM" onclick="setCategoryFilter('Writing &amp; WPM')" type="button">
 ✍️ <span id="cat-lbl-writing">Writing &amp; WPM</span> (<span id="count-cat-writing">2</span>)
 </button>
-<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-cat="Daily Life" onclick="setCategoryFilter('Daily Life')" type="button">
+<button class="cat-filter-btn cat-pill-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition hover:border-orange-500" data-cat="Daily Life" onclick="setCategoryFilter('Daily Life')" type="button">
 📅 <span id="cat-lbl-daily">Daily Life &amp; Math</span> (<span id="count-cat-daily">3</span>)
 </button>
 </div>

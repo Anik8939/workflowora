@@ -1,23 +1,24 @@
-/* WorkFlowora Studio - Obsidian Atelier Modern Theme System (2026) */
+/* WorkFlowora Studio - Obsidian Atelier Modern Theme System (2026 — Eye-Comfort Terracotta Edition) */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg-primary: #FAF9F6;
   --bg-surface: #FFFFFF;
   --bg-surface-elevated: #F4F4F6;
-  --bg-surface-glass: rgba(255, 255, 255, 0.85);
+  --bg-surface-glass: rgba(255, 255, 255, 0.88);
 
-  --text-primary: #121217;
+  --text-primary: #18181B;
   --text-secondary: #52525B;
   --text-muted: #71717A;
 
-  --border-subtle: rgba(229, 231, 235, 0.8);
+  --border-subtle: rgba(228, 228, 231, 0.85);
   --border-medium: #E4E4E7;
 
-  --accent-orange: #EA580C;
-  --accent-orange-hover: #C2410C;
-  --accent-gradient: linear-gradient(135deg, #FF6B00 0%, #E65100 100%);
-  --accent-glow: rgba(255, 107, 0, 0.25);
+  /* Eye-Comfort Warm Terracotta (Muted, Low-Glare Editorial Tone) */
+  --accent-orange: #C85A2B;
+  --accent-orange-hover: #A8461E;
+  --accent-gradient: linear-gradient(135deg, #D16838 0%, #B44D22 100%);
+  --accent-glow: rgba(200, 90, 43, 0.14);
 
   --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -25,21 +26,23 @@
 }
 
 html.dark-mode {
-  --bg-primary: #0A0A0E;
-  --bg-surface: #14141A;
-  --bg-surface-elevated: #1B1B24;
-  --bg-surface-glass: rgba(20, 20, 26, 0.8);
+  --bg-primary: #0D0D12;
+  --bg-surface: #15151C;
+  --bg-surface-elevated: #1D1D26;
+  --bg-surface-glass: rgba(21, 21, 28, 0.86);
 
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-primary: #EDEDEF;
+  --text-secondary: #A4A4AE;
+  --text-muted: #7A7A86;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.14);
 
-  --accent-orange: #FF6B00;
-  --accent-orange-hover: #FF8533;
-  --accent-glow: rgba(255, 107, 0, 0.4);
+  /* Soft Warm Copper-Terracotta for Dark Backgrounds (Zero Halation) */
+  --accent-orange: #D98254;
+  --accent-orange-hover: #E3956A;
+  --accent-gradient: linear-gradient(135deg, #C46638 0%, #A24C24 100%);
+  --accent-glow: rgba(217, 130, 84, 0.14);
 }
 
 /* Global Reset & Base Styling */
@@ -74,19 +77,19 @@ h1, h2, h3, h4, .font-display {
 }
 
 html.dark-mode .atelier-card {
-  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.45);
 }
 
 .atelier-card:hover {
-  border-color: var(--accent-orange);
+  border-color: rgba(217, 130, 84, 0.48);
   transform: translateY(-2px);
-  box-shadow: 0 20px 40px -15px var(--accent-glow);
+  box-shadow: 0 16px 32px -14px var(--accent-glow);
 }
 
 /* Atelier Buttons */
 .btn-atelier {
   background: var(--accent-gradient);
-  color: #FFFFFF !important;
+  color: #FAF9F6 !important;
   font-family: var(--font-display);
   font-weight: 700;
   border-radius: 0.875rem;
@@ -99,13 +102,13 @@ html.dark-mode .atelier-card {
   cursor: pointer;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px var(--accent-glow);
+  box-shadow: 0 3px 10px var(--accent-glow);
 }
 
 .btn-atelier:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.05);
   transform: translateY(-1px);
-  box-shadow: 0 8px 25px var(--accent-glow);
+  box-shadow: 0 6px 18px var(--accent-glow);
 }
 
 /* Monospace Craft Badges */
@@ -117,17 +120,18 @@ html.dark-mode .atelier-card {
   text-transform: uppercase;
   padding: 0.25rem 0.625rem;
   border-radius: 9999px;
-  background: rgba(234, 88, 12, 0.1);
+  background: rgba(200, 90, 43, 0.08);
   color: var(--accent-orange);
-  border: 1px solid rgba(234, 88, 12, 0.2);
+  border: 1px solid rgba(200, 90, 43, 0.20);
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
 }
 
 html.dark-mode .craft-badge {
-  background: rgba(255, 107, 0, 0.15);
-  border-color: rgba(255, 107, 0, 0.3);
+  background: rgba(217, 130, 84, 0.10);
+  color: #DF8E63;
+  border-color: rgba(217, 130, 84, 0.22);
 }
 
 /* Stage Modes (Interactive Stage Switcher) */
@@ -138,25 +142,25 @@ html.dark-mode .craft-badge {
 }
 
 .stage-obsidian {
-  background: #0B0B0F !important;
-  color: #F4F4F5 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.8) !important;
+  background: #101016 !important;
+  color: #EDEDEF !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.65) !important;
 }
 
 .stage-ivory {
   background: #FFFFFF !important;
-  color: #121217 !important;
+  color: #18181B !important;
   border: 1px solid #E4E4E7 !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
 }
 
 .stage-grid {
-  background-color: #0F0F14 !important;
-  background-image: radial-gradient(rgba(255, 107, 0, 0.2) 1px, transparent 1px) !important;
+  background-color: #121218 !important;
+  background-image: radial-gradient(rgba(217, 130, 84, 0.16) 1px, transparent 1px) !important;
   background-size: 20px 20px !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 107, 0, 0.3) !important;
+  color: #EDEDEF !important;
+  border: 1px solid rgba(217, 130, 84, 0.24) !important;
 }
 
 /* AdSense Slot & Container Styling */
@@ -191,7 +195,7 @@ html.dark-mode .craft-badge {
 /* E-E-A-T Author & Reviewer Badge Box */
 .eeat-author-box {
   background: var(--bg-surface-elevated);
-  border-left: 4px solid var(--accent-orange);
+  border-left: 3px solid var(--accent-orange);
   border-radius: 0.75rem;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
@@ -211,16 +215,104 @@ html.dark-mode .craft-badge {
 }
 
 /* WorkFlowora Studio — Guide & Embedded Calculator Obsidian Dark Mode Compatibility */
-html.dark-mode body { background-color: var(--bg-primary) !important; color: var(--text-primary) !important; }
-html.dark-mode header, html.dark-mode footer { background-color: rgba(10, 10, 14, 0.94) !important; border-color: var(--border-subtle) !important; }
-html.dark-mode .clean-card, html.dark-mode .bg-white, html.dark-mode article { background-color: var(--bg-surface) !important; border-color: var(--border-subtle) !important; color: var(--text-primary) !important; }
-html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-orange-50, html.dark-mode .bg-orange-50\/80 { background-color: var(--bg-surface-elevated) !important; border-color: var(--border-medium) !important; color: var(--text-primary) !important; }
-html.dark-mode .text-charcoal, html.dark-mode .text-stone-800, html.dark-mode .text-stone-700 { color: var(--text-primary) !important; }
-html.dark-mode .text-stone-600, html.dark-mode .text-stone-500 { color: var(--text-secondary) !important; }
-html.dark-mode .text-terracottaDark { color: #FB923C !important; }
-html.dark-mode .border-stone-200, html.dark-mode .border-stone-300, html.dark-mode .border-orange-200 { border-color: var(--border-medium) !important; }
-html.dark-mode input, html.dark-mode select, html.dark-mode textarea { background-color: var(--bg-primary) !important; color: var(--text-primary) !important; border-color: var(--border-medium) !important; }
-html.dark-mode table th { background-color: var(--bg-surface-elevated) !important; color: var(--text-primary) !important; border-color: var(--border-medium) !important; }
-html.dark-mode table td { border-color: var(--border-subtle) !important; color: var(--text-secondary) !important; }
-.cat-pill-active { background: var(--accent-gradient); color: #FFFFFF !important; border: 1px solid transparent; }
-.cat-pill-inactive { background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-medium); }
+html.dark-mode body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+html.dark-mode header,
+html.dark-mode footer {
+  background-color: rgba(13, 13, 18, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #E4E4E7 !important;
+}
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode strong {
+  color: #F4F4F6 !important;
+}
+html.dark-mode h1 span.text-terracotta,
+html.dark-mode .text-terracotta,
+html.dark-mode .text-orange-500,
+html.dark-mode .text-orange-400,
+html.dark-mode .text-terracottaDark {
+  color: #DF8E63 !important;
+}
+html.dark-mode .decoration-orange-500\/30 {
+  text-decoration-color: rgba(217, 130, 84, 0.30) !important;
+}
+html.dark-mode .clean-card,
+html.dark-mode .atelier-card,
+html.dark-mode article {
+  background-color: var(--bg-surface) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-primary) !important;
+}
+html.dark-mode .bg-white {
+  background-color: var(--bg-surface) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark-mode .bg-stone-50,
+html.dark-mode .bg-stone-100,
+html.dark-mode .bg-orange-50,
+html.dark-mode .bg-orange-50\/80 {
+  background-color: var(--bg-surface-elevated) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  color: #E4E4E7 !important;
+}
+html.dark-mode .text-charcoal,
+html.dark-mode .text-stone-800,
+html.dark-mode .text-stone-700 {
+  color: #EDEDEF !important;
+}
+html.dark-mode .text-stone-600,
+html.dark-mode .text-stone-500,
+html.dark-mode .text-stone-400 {
+  color: #A4A4AE !important;
+}
+html.dark-mode .border-stone-100,
+html.dark-mode .border-stone-200,
+html.dark-mode .border-stone-300,
+html.dark-mode .border-orange-200 {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea {
+  background-color: #1D1D26 !important;
+  color: #EDEDEF !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+  color: #7A7A86 !important;
+}
+html.dark-mode table th {
+  background-color: #1D1D26 !important;
+  color: #EDEDEF !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+html.dark-mode table td {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  color: #D4D4DC !important;
+}
+.cat-pill-active {
+  background: var(--accent-gradient) !important;
+  color: #FAF9F6 !important;
+  border: 1px solid transparent !important;
+}
+.cat-pill-inactive {
+  background: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-medium) !important;
+}
+html.dark-mode .cat-pill-inactive {
+  background: #15151C !important;
+  color: #D4D4DC !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.dark-mode .cat-pill-inactive:hover {
+  border-color: rgba(217, 130, 84, 0.55) !important;
+  color: #F4F4F6 !important;
+}
