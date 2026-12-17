@@ -79,6 +79,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.workflowora.com/digital-nomad-visa-rules-2026-spain-dubai-bali-tax-guide.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.workflowora.com/disclaimer.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
@@ -99,7 +105,7 @@
   <url>
     <loc>https://www.workflowora.com/financial-glossary.html</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -111,13 +117,19 @@
   <url>
     <loc>https://www.workflowora.com/free-templates-vault.html</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.workflowora.com/freelance-hourly-rate-value-pricing-guide.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.workflowora.com/freelance-motion-graphic-designer-pricing-licensing-guide-2026.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -215,5 +227,11 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.workflowora.com/workflow-pulse.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
   </url>
 </urlset>
