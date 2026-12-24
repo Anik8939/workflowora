@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TSRSH3VS');</script>
+<!-- End Google Tag Manager -->
+<meta content="ca-pub-8731058976498303" name="google-adsense-account"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731058976498303"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23EA580C'/%3E%3Cpath d='M12 22L22 46L32 26L42 46L52 22' stroke='white' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4.5' fill='%23FDE047'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/favicon.ico" rel="shortcut icon"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<title>Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator &amp; IRS Limit Guide — WorkFlowora Studio</title>
+<meta content="Simulate Roth 401(k) vs. Traditional 401(k) after-tax retirement wealth under official 2027 IRS Notice 2026-66 limits ($25,500 deferral, $34,000 age 50+, $37,250 age 60-63), 2027 federal tax brackets, and the $155,000 mandatory Roth catch-up rule." name="description"/>
+<link href="https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html" rel="canonical"/>
+<meta content="Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator &amp; IRS Limit Guide — WorkFlowora Studio" property="og:title"/>
+<meta content="Simulate Roth 401(k) vs. Traditional 401(k) after-tax retirement wealth under official 2027 IRS Notice 2026-66 limits ($25,500 deferral, $34,000 age 50+, $37,250 age 60-63), 2027 federal tax brackets, and the $155,000 mandatory Roth catch-up rule." property="og:description"/>
+<meta content="https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html" property="og:url"/>
+<meta content="https://www.workflowora.com/assets/img/roth-vs-traditional-401k-2027.jpg" property="og:image"/>
+<meta content="article" property="og:type"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="/assets/css/workflowora-atelier.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: ['class', '.dark-mode'],
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F5',
+            charcoal: '#1C1917',
+            terracotta: '#C85A2B',
+            terracottaDark: '#A8461E',
+            sage: '#166534'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<script>
+    try {
+      if (localStorage.getItem('wf_dark_mode') === '1' || !('wf_dark_mode' in localStorage)) {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  </script>
+<style>
+    body { background-color: #FAF9F5; color: #1C1917; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .clean-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 1.25rem; box-shadow: 0 4px 20px -4px rgba(28,25,23,0.05); transition: all 0.2s ease; }
+    .btn-coral { background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%); color: #FFFFFF; border-radius: 0.875rem; font-weight: 700; transition: all 0.2s ease; }
+    .btn-coral:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .cat-pill-active { background: #1C1917; color: #FFFFFF; }
+    .cat-pill-inactive { background: #FFFFFF; color: #44403C; border: 1px solid #D6D3D1; }
+    html.dark-mode body { background-color: #141413 !important; color: #F5F5F4 !important; }
+    html.dark-mode header, html.dark-mode footer { background-color: #1C1917 !important; border-color: #292524 !important; }
+    html.dark-mode .clean-card, html.dark-mode .bg-white { background-color: #1C1917 !important; border-color: #292524 !important; color: #F5F5F4 !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100 { background-color: #262320 !important; border-color: #332F2B !important; color: #E7E5E4 !important; }
+    html.dark-mode .text-charcoal, html.dark-mode .text-stone-800, html.dark-mode .text-stone-700 { color: #F5F5F4 !important; }
+    html.dark-mode .text-stone-600, html.dark-mode .text-stone-500 { color: #A8A29E !important; }
+    html.dark-mode input, html.dark-mode select, html.dark-mode textarea { background-color: #262320 !important; color: #F5F5F4 !important; border-color: #44403C !important; }
+    @media print { .no-print, header, footer { display: none !important; } body { background: #fff !important; } }
+  </style>
+<meta content="summary_large_image" name="twitter:card"/><meta content="Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator &amp; IRS Limit Guide — WorkFlowora Studio" name="twitter:title"/><meta content="Simulate Roth 401(k) vs. Traditional 401(k) after-tax retirement wealth under official 2027 IRS Notice 2026-66 limits ($25,500 deferral, $34,000 age 50+, $37,250 age 60-63), 2027 federal tax brackets, and the $155,000 mandatory Roth catch-up rule." name="twitter:description"/><meta content="https://www.workflowora.com/assets/img/roth-vs-traditional-401k-2027.jpg" name="twitter:image"/><meta content="index, follow, max-image-preview:large" name="robots"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator & IRS Limit Guide",
+  "description": "Simulate Roth 401(k) vs. Traditional 401(k) after-tax retirement wealth under official 2027 IRS Notice 2026-66 limits ($25,500 deferral, $34,000 age 50+, $37,250 age 60-63), 2027 federal tax brackets, and the $155,000 mandatory Roth catch-up rule.",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.workflowora.com/assets/img/roth-vs-traditional-401k-2027.jpg",
+    "width": 1200,
+    "height": 675
+  },
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "name": "WorkFlowora Studio Editorial Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WorkFlowora Studio",
+    "url": "https://www.workflowora.com/"
+  },
+  "mainEntityOfPage": "https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html"
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WorkFlowora Roth 401(k) vs. Traditional 401(k) 2027 Tax-Bracket Simulator",
+  "url": "https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free browser-side 2027 Roth vs. Traditional 401(k) calculator modeling IRS Notice 2026-66 limits, reinvested tax refunds, and exact break-even withdrawal tax rates."
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 2027 401(k) contribution limit under IRS Notice 2026-66?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under IRS Notice 2026-66 (released November 12, 2026), the 2027 employee elective deferral limit for 401(k), 403(b), and governmental 457(b) plans increases by $1,000 to $25,500. Workers age 50 and older can contribute an additional $8,500 catch-up ($34,000 total), and participants turning ages 60, 61, 62, or 63 in 2027 qualify for the SECURE 2.0 super catch-up of $11,750 ($37,250 total) if offered by their plan. The combined employee-plus-employer Section 415(c) cap rises to $75,000 under age 50."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is subject to the mandatory Roth 401(k) catch-up rule in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under SECURE 2.0 Section 603 as indexed in IRS Notice 2026-66, employees age 50 or older whose prior-year (2026) FICA wages from their current employer (Form W-2, Box 3) exceeded $155,000 must direct all 2027 catch-up contributions ($8,500 regular or $11,750 super catch-up) into a designated Roth 401(k) account. Base deferrals up to $25,500 can still be pre-tax Traditional, and workers earning $155,000 or less in 2026 retain full pre-tax catch-up flexibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Roth 401(k) beat Traditional 401(k) when current and retirement tax rates are identical?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under identical paycheck out-of-pocket spending, equal tax rates produce an exact mathematical tie. However, for high savers maxing out the $25,500 statutory cap, $25,500 of after-tax Roth contributions carries the same purchasing power as $33,553 of pre-tax Traditional contributions at a 24% marginal rate. Because a Traditional maxer must invest their $6,120/year tax savings in a taxable brokerage account subject to 15% long-term capital gains tax, Roth pulls ahead by $21,394 over 20 years at a flat 24% rate\u2014lowering Roth's true break-even withdrawal rate to 22.1%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I split my 2027 401(k) contributions between Traditional and Roth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes\u2014a deliberate tax-diversification split works especially well in the 22% and 24% federal brackets. Remember that employer matching dollars are typically pre-tax (unless you elect vested Roth matching under SECURE 2.0), and Traditional withdrawals in retirement fill up your 0% standard deduction ($16,600 Single / $33,200 Married Filing Jointly in 2027) plus the 10% and 12% brackets first. Combining pre-tax 401(k) deductions during peak earning years with Roth IRA or partial Roth 401(k) savings gives you complete bracket control in retirement."
+      }
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.workflowora.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wealth & Retirement Guides",
+      "item": "https://www.workflowora.com/#craft-wealth"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator & IRS Limit Guide",
+      "item": "https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html"
+    }
+  ]
+}</script></head>
+<body class="min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-TSRSH3VS" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+<div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+<a class="flex items-center gap-2.5 text-left focus:outline-none group shrink-0 whitespace-nowrap no-underline" href="/">
+<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-terracotta to-terracottaDark flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-105 transition shrink-0">
+<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 20L22 46L32 25L42 46L52 20" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5"></path>
+<circle cx="32" cy="13" fill="#FDE047" r="4"></circle>
+</svg>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-charcoal">WorkFlowora</span>
+<span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-terracottaDark font-bold text-[10px] uppercase tracking-wider">STUDIO</span>
+</div>
+<span class="hidden 2xl:block text-[11px] text-stone-500" id="sub-brand-tag">Free Online Calculators &amp; Smart Work Tools</span>
+</div>
+</a>
+<nav aria-label="Page Navigation" class="hidden lg:flex items-center gap-1 shrink-0 whitespace-nowrap">
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/" id="sub-nav-tools">All Tools (27)</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/#popular-guides-section" id="sub-nav-guides">Guides (27)</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/#global-hub-comparator-section" id="sub-nav-global">Global Tax</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-terracotta hover:bg-orange-50 transition whitespace-nowrap shrink-0" href="/#feature-request-section" id="sub-nav-request">💡 Request Tool</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/about-us.html" id="sub-nav-about">About</a>
+<a class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-stone-800 hover:bg-stone-100 transition whitespace-nowrap shrink-0" href="/contact-us.html" id="sub-nav-contact">Contact</a>
+</nav>
+<div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap"><a class="px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/25 text-terracotta dark:text-orange-400 text-xs font-bold hover:bg-orange-500/20 transition whitespace-nowrap no-underline" href="https://stock.workflowora.com" rel="noopener noreferrer" target="_blank">Stock Assets ↗</a>
+<label class="sr-only" for="global-lang-select">Select Language</label>
+<select aria-label="Language Selector" class="px-2 py-1.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold text-charcoal cursor-pointer whitespace-nowrap shrink-0" id="global-lang-select" onchange="setSubpageLanguage(this.value)">
+<option selected="" value="en">🇺🇸 EN</option>
+<option value="de">🇩🇪 DE</option>
+<option value="fr">🇫🇷 FR</option>
+<option value="es">🇪🇸 ES</option>
+<option value="ja">🇯🇵 JA</option>
+<option value="pt">🇧🇷 PT</option>
+</select>
+<button aria-label="Toggle Dark Mode" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-bold text-charcoal transition whitespace-nowrap shrink-0" id="dark-mode-btn" onclick="toggleDarkMode()" type="button">🌙 Dark</button>
+<a class="hidden sm:inline-flex btn-coral px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 no-underline" href="/" id="sub-nav-cta">All 27 Tools →</a>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+<nav aria-label="Breadcrumb" class="text-xs text-stone-500 flex flex-wrap items-center gap-2">
+<a class="hover:text-terracotta font-semibold" href="/">Home</a>
+<span>/</span>
+<a class="hover:text-terracotta font-semibold" href="/#popular-guides-section">Money &amp; Finance</a>
+<span>/</span>
+<span class="text-charcoal font-bold">Roth vs. Traditional 401(k) (2027)</span>
+</nav>
+<article class="clean-card p-6 sm:p-10 bg-white space-y-6">
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-terracotta">
+<span>Retirement &amp; 2027 Tax Optimization</span>
+<span class="text-stone-500">13 min read • Updated Dec 24, 2026</span>
+</div>
+<h1 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal leading-tight">Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator &amp; IRS Limit Guide</h1>
+<div class="p-4 sm:p-5 rounded-2xl bg-stone-50 border-l-4 border-orange-600 space-y-1" id="wf-quick-answer">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-terracottaDark">Quick Answer &amp; Verified 2027 IRS Math</div>
+<p class="text-sm sm:text-base text-charcoal font-medium leading-relaxed">Choose a Traditional 401(k) whenever your current marginal tax rate exceeds your expected effective withdrawal tax rate in retirement—and choose a Roth 401(k) whenever you expect equal or higher future tax rates, or when maxing out the official 2027 IRS $25,500 deferral cap. For a mid-career earner maxing out $25,500/year at 24% marginal tax today who retires into a 15% effective tax rate (20 years at 7.5% return), Traditional 401(k) plus reinvesting the $6,120/year tax refund builds $1,182,260 after-tax—beating Roth 401(k) ($1,104,269) by $77,991. However, if retirement taxes stay at 24%, Roth wins by $21,394 because every dollar inside the $25,500 cap grows tax-free with zero capital gains drag.</p>
+</div>
+<div class="aspect-video w-full overflow-hidden rounded-2xl bg-stone-100 border border-stone-200">
+<img alt="Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator &amp; IRS Limit Guide" class="w-full h-full object-cover" height="675" loading="eager" src="/assets/img/roth-vs-traditional-401k-2027.jpg" width="1200"/>
+</div>
+<section class="atelier-card p-5 sm:p-6 space-y-4 border-2 border-orange-500/25">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<span class="craft-badge">LIVE INTERACTIVE SIMULATOR</span>
+<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal dark:text-white mt-1.5">Roth 401(k) vs. Traditional 401(k) Break-Even Calculator (2027)</h2>
+</div>
+<span class="text-xs font-mono text-stone-500">100% Browser-Side • IRS Notice 2026-66 Rules</span>
+</div>
+<div data-tool="roth401k" id="wf-embedded-calc"></div>
+</section>
+<div class="p-5 rounded-2xl bg-orange-50/80 border border-orange-200 space-y-2">
+<div class="text-xs font-extrabold uppercase tracking-wider text-terracottaDark">Key 2027 IRS Numbers &amp; Quantitative Takeaways</div>
+<ul class="list-disc pl-5 space-y-1.5">
+<li class="text-xs sm:text-sm text-stone-700 leading-relaxed">Per <strong>IRS Notice 2026-66 (IR-2026-136)</strong>, the 2027 401(k) elective deferral ceiling climbs to <strong>$25,500</strong> (up $1,000 from 2026), with age 50+ catch-ups reaching <strong>$34,000</strong> (+$8,500) and ages 60–63 SECURE 2.0 super catch-ups reaching <strong>$37,250</strong> (+$11,750).</li>
+<li class="text-xs sm:text-sm text-stone-700 leading-relaxed">Under <strong>2027 federal income tax brackets</strong>, the standard deduction expands to <strong>$16,600</strong> (Single) and <strong>$33,200</strong> (Married Filing Jointly), while the 22% bracket begins at <strong>$52,025</strong> taxable income Single (<strong>$104,050</strong> MFJ) and the 24% bracket starts at <strong>$109,125</strong> Single (<strong>$218,250</strong> MFJ).</li>
+<li class="text-xs sm:text-sm text-stone-700 leading-relaxed">High earners age 50+ whose 2026 W-2 Box 3 FICA wages exceeded <strong>$155,000</strong> face the indexed <strong>SECURE 2.0 mandatory Roth catch-up rule</strong> in 2027, requiring all catch-up deferrals above $25,500 to be contributed on an after-tax Roth basis.</li>
+</ul>
+</div>
+<nav aria-label="Table of contents" class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200">
+<div class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">In This Guide</div>
+<ol class="list-decimal pl-5 space-y-1">
+<li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-1">What Changed for 2027: IRS Notice 2026-66 Limits &amp; Mandatory Roth Catch-Up</a></li>
+<li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-2">The Marginal-Today vs. Effective-Tomorrow Rule Most Savers Miss</a></li>
+<li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-3">4 Worked 2027 Earner Scenarios: Exact After-Tax Wealth Math</a></li>
+<li><a class="text-xs sm:text-sm text-terracottaDark hover:underline" href="#sec-4">The $25,500 Cap Boost &amp; 2027 Tax-Diversification Playbook</a></li>
+</ol>
+</nav>
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-1">1. What Changed for 2027: IRS Notice 2026-66 Limits &amp; Mandatory Roth Catch-Up</h2>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Every January payroll cycle resets your workplace retirement elections, and 2027 introduces the largest combined limit expansion since SECURE 2.0 took effect. Under <strong>IRS Notice 2026-66</strong>, workers under age 50 can defer up to <strong>$25,500</strong> across Traditional and Roth 401(k) accounts—meaning a biweekly paycheck needs roughly <strong>$980.77 per pay period</strong> (26 paychecks) to max out cleanly without leaving employer match dollars behind due to early capping.</p>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Simultaneously, the IRS raised the <strong>Section 415(c) total defined-contribution ceiling</strong> (employee deferrals plus employer match and profit-sharing) to <strong>$75,000</strong> for workers under 50, <strong>$83,500</strong> for age 50+, and <strong>$86,750</strong> for participants turning ages 60 through 63 during 2027. Note one critical compliance change for senior earners: if your 2026 Form W-2 Box 3 FICA wages with your current employer exceeded <strong>$155,000</strong> (up from $150,000 in 2026), your plan must route every dollar of your 2027 catch-up ($8,500 or $11,750) into a <strong>designated Roth 401(k)</strong> balance rather than pre-tax Traditional.</p>
+<div class="overflow-x-auto rounded-2xl border border-stone-200">
+<table class="w-full text-left border-collapse text-xs sm:text-sm">
+<thead>
+<tr>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">IRS Retirement &amp; Tax Provision</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">2026 Limit</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">2027 Limit (Official)</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">Strategic 2027 Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>401(k) Employee Deferral (Under 50)</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$24,500</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$25,500</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">+$1,000 tax-sheltered room ($981/biweekly check)</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Age 50+ Catch-Up Total (50–59, 64+)</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$32,500 (+$8,000)</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$34,000 (+$8,500)</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">Mandatory Roth if 2026 FICA wages &gt; $155,000</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Ages 60–63 Super Catch-Up Total</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$35,750 (+$11,250)</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$37,250 (+$11,750)</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">Largest 4-year pre-retirement sprint window</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Combined Employee + Employer Cap</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$72,000</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$75,000</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">Expands Mega Backdoor Roth after-tax space</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Roth IRA Direct MAGI Phase-Out</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$153k–$168k (S) / $242k–$252k (MFJ)</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$158k–$173k (S) / $250k–$260k (MFJ)</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">Traditional 401(k) lowers MAGI to unlock Roth IRA</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>HSA Individual / Family Limits</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$4,400 / $8,750</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$4,500 / $9,000</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">Triple tax-advantaged companion account</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-2">2. The Marginal-Today vs. Effective-Tomorrow Rule Most Savers Miss</h2>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">The single most expensive mistake workers make when picking between Roth and Traditional 401(k) contributions is comparing their <strong>marginal bracket today</strong> against their <strong>marginal bracket in retirement</strong>. Because the U.S. federal tax system is progressive, Traditional 401(k) contributions save taxes off the very <em>top</em> of your paycheck (your highest marginal bracket, plus state income tax), whereas Traditional 401(k) withdrawals in retirement cascade from the <em>bottom</em> up.</p>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Look at what that means under <strong>2027 federal brackets</strong> for a Married Filing Jointly couple retiring with zero other taxable wages: the first <strong>$33,200</strong> withdrawn from a Traditional 401(k) is shielded by the 2027 standard deduction (<strong>0% federal tax</strong>). The next <strong>$25,600</strong> is taxed at <strong>10%</strong>, and the following <strong>$78,450</strong> (up to $104,050 taxable / $137,250 gross) is taxed at just <strong>12%</strong>. A couple withdrawing <strong>$120,000/year</strong> in retirement pays a blended <strong>effective federal rate under 9.1%</strong>—dramatically lower than the <strong>24% or 32% marginal rate</strong> they avoided during peak working years.</p>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Even if Congress raises statutory rates in the future, a worker currently sitting in the 24% federal + 5% state bracket (29% combined marginal rate) would need their <em>average</em> retirement tax rate across every withdrawn dollar to climb past 29% before Traditional loses on equal paycheck parity. Planning an early exit? Cross-check your target retirement spending against our <a class="text-terracottaDark underline font-semibold" href="/fire-retirement-4-percent-safe-withdrawal-guide.html">FIRE 4% Safe Withdrawal Calculator</a> and verify how taxable brokerage gains interact with our <a class="text-terracottaDark underline font-semibold" href="/capital-gains-tax-short-term-vs-long-term-guide-2026.html">Capital Gains Tax Guide</a>.</p>
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-3">3. 4 Worked 2027 Earner Scenarios: Exact After-Tax Wealth Math</h2>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Using the exact compounding engine inside the live simulator above, we modeled four representative 2027 U.S. earners across both <strong>Maxed-Out Cap Mode</strong> (where the Traditional saver invests 100% of their annual upfront tax savings into a low-cost index brokerage taxed at 15% long-term capital gains) and <strong>Equal Take-Home Paycheck Parity</strong>:</p>
+<div class="overflow-x-auto rounded-2xl border border-stone-200">
+<table class="w-full text-left border-collapse text-xs sm:text-sm">
+<thead>
+<tr>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">2027 Earner Profile</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">Contribution &amp; Horizon</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">Roth 401(k) After-Tax</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">Traditional + Refund After-Tax</th>
+<th class="px-4 py-3 bg-stone-100 font-bold text-charcoal border-b border-stone-200">Winner &amp; Break-Even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Early Career Single</strong><br/>12% today → 22% retirement</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$12,000/yr • 25 yrs @ 7.5%</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$815,734</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$724,878</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Roth wins by $90,857</strong> (BE: 10.9%)</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Mid-Career Maxer</strong><br/>24% today → 15% retirement</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$25,500/yr • 20 yrs @ 7.5%</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$1,104,269</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$1,182,260</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Traditional wins by $77,991</strong> (BE: 22.1%)</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Flat-Bracket Maxer</strong><br/>24% today → 24% retirement</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$25,500/yr • 20 yrs @ 7.5%</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$1,104,269</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$1,082,876</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Roth wins by $21,394</strong> (Cap-boost effect)</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Age 50+ Peak Earner</strong><br/>35% today → 22% retirement</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$34,000/yr • 12 yrs @ 7.0%</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700">$608,207</td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>$676,763</strong></td>
+<td class="px-4 py-3 border-b border-stone-200 text-stone-700"><strong>Traditional wins by $68,556</strong> (BE: 33.3%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal pt-4 border-t border-stone-200" id="sec-4">4. The $25,500 Cap Boost &amp; 2027 Tax-Diversification Playbook</h2>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">Notice Row 3 of the table above: even when your tax rate stays flat at 24% forever, a high saver who maxes out the full <strong>$25,500</strong> statutory ceiling wins by <strong>$21,394</strong> with Roth 401(k). Why? Because $25,500 of after-tax Roth dollars is economically equivalent to sheltering <strong>$33,553</strong> of pre-tax income—letting you pack 31.6% more real tax-sheltered wealth inside the IRS cap without paying 15% capital gains tax on a side brokerage account.</p>
+<p class="text-sm sm:text-base text-stone-700 leading-relaxed">At the same time, high earners moving from high-tax states (California 9.3%–13.3% or New York 6%–10.9%) to zero-income-tax states in retirement (Florida, Texas, Nevada, Tennessee) get an extraordinary arbitrage win from Traditional 401(k) deductions today. Follow this 4-step 2027 allocation framework:</p>
+<ol class="list-decimal pl-6 space-y-2 text-sm sm:text-base text-stone-700">
+<li><strong>10% or 12% Federal Bracket (Taxable Income under $52,025 Single / $104,050 MFJ):</strong> Go <strong>100% Roth 401(k)</strong>. Locking in a 10%–12% lifetime tax rate on decades of tax-free compounding is nearly unbeatable.</li>
+<li><strong>22% or 24% Bracket (The Sweet Spot for Hybrid Splitting):</strong> Contribute enough to <strong>Traditional 401(k)</strong> to stay below the 2027 Roth IRA MAGI phase-out ($158,000 Single / $250,000 MFJ) or the 24%-to-32% cliff ($208,325 taxable Single), then fund a <strong>Roth IRA ($7,500)</strong> and <strong>HSA ($4,500 / $9,000)</strong> for multi-bucket retirement flexibility.</li>
+<li><strong>32%, 35%, or 37% Peak Brackets:</strong> Max out the <strong>$25,500 Traditional 401(k)</strong> first to capture immediate 32%–45% combined federal-plus-state tax savings, and automatically route your annual tax refund into a low-cost brokerage or Backdoor Roth IRA. If you are 50+ with 2026 FICA wages over $155,000, your mandatory $8,500/$11,750 Roth catch-up automatically builds your tax-free bucket.</li>
+<li><strong>Self-Employed or Side-Hustle Earners:</strong> If you run an LLC or S-Corp alongside or instead of a W-2, pair a Solo 401(k) (up to $75,000 combined in 2027) with our <a class="text-terracottaDark underline font-semibold" href="/s-corp-vs-llc-self-employment-tax-savings-guide-2026.html">S-Corp vs. LLC Tax Savings Calculator</a> and <a class="text-terracottaDark underline font-semibold" href="/us-self-employment-1099-quarterly-tax-guide-2026.html">1099 Quarterly Tax Estimator</a> to maximize your 20% QBI deduction ($208,300 Single / $416,600 MFJ 2027 thresholds).</li>
+</ol>
+<section class="atelier-card p-6 sm:p-8 space-y-4 my-8 no-print" id="wf-newsletter-box">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="craft-badge">WORKFLOW PULSE WEEKLY</span>
+<span class="text-xs font-mono text-stone-500">Zero Spam • 1 Briefing / Week</span>
+</div>
+<div class="space-y-1.5">
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal dark:text-white">Get 2027 IRS Tax Changes, Rate Shifts &amp; New Financial Simulators</h2>
+<p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">Join readers receiving verified IRS bracket updates, retirement math breakdowns, and new browser-side WorkFlowora Studio calculators.</p>
+</div>
+<iframe class="hidden" name="wf-kit-frame" title="Kit subscription handler"></iframe>
+<form action="https://app.kit.com/forms/10346514/subscriptions" class="flex flex-col sm:flex-row gap-3 pt-1" data-sv-form="10346514" data-uid="3771235dea" method="post" onsubmit="wfHandleKitSubmit(this)" target="wf-kit-frame">
+<label class="sr-only" for="wf-nl-email">Email address</label>
+<input class="flex-1 px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-[#1D1D26] text-sm font-medium text-charcoal dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-orange-500" id="wf-nl-email" name="email_address" placeholder="you@company.com" required="" type="email"/>
+<button class="btn-atelier px-6 py-3 text-sm whitespace-nowrap" type="submit">Subscribe Free →</button>
+</form>
+<p class="wf-nl-status text-xs font-medium text-terracottaDark hidden"></p>
+</section>
+<section class="eeat-author-box space-y-3 mt-6">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="font-display font-extrabold text-base sm:text-lg text-charcoal">Editorial Verification &amp; Official 2027 IRS Sources</h2>
+<a class="text-xs font-bold text-terracottaDark hover:underline" href="/editorial-policy.html">Read Our Editorial Policy →</a>
+</div>
+<p class="text-xs text-stone-600 leading-relaxed">Reviewed by the <strong>WorkFlowora Studio Quantitative Editorial Team</strong> on December 24, 2026. All 2027 retirement limits, catch-up tiers, Roth catch-up FICA wage thresholds, and federal tax brackets are verified directly against official IRS 2027 guidance. Educational modeling only—consult a CPA or CFP for individualized tax advice.</p>
+<ul class="list-disc pl-5 space-y-1 text-xs">
+<li><a class="text-terracottaDark hover:underline font-medium" href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" rel="noopener noreferrer" target="_blank">Internal Revenue Service (IR-2026-136) — 401(k) Limit Increases to $25,500 for 2027; IRA Limit Remains $7,500</a></li>
+<li><a class="text-terracottaDark hover:underline font-medium" href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener noreferrer" target="_blank">IRS Notice 2026-66 (Official PDF) — 2027 Cost-of-Living Adjustments for Retirement Plans, Catch-Ups &amp; SECURE 2.0 Thresholds</a></li>
+<li><a class="text-terracottaDark hover:underline font-medium" href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="noopener noreferrer" target="_blank">Internal Revenue Service — Tax Year 2027 Inflation Adjustments (Standard Deduction &amp; Marginal Brackets)</a></li>
+</ul>
+</section>
+<section class="space-y-3 pt-4 border-t border-stone-200">
+<h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal">Frequently Asked Questions</h2>
+<div class="space-y-3"><details class="p-4 rounded-2xl bg-stone-50 border border-stone-200"><summary class="font-display font-bold text-sm sm:text-base text-charcoal cursor-pointer">What is the 2027 401(k) contribution limit under IRS Notice 2026-66?</summary><p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2.5">Under IRS Notice 2026-66 (released November 12, 2026), the 2027 employee elective deferral limit for 401(k), 403(b), and governmental 457(b) plans increases by $1,000 to $25,500. Workers age 50 and older can contribute an additional $8,500 catch-up ($34,000 total), and participants turning ages 60, 61, 62, or 63 in 2027 qualify for the SECURE 2.0 super catch-up of $11,750 ($37,250 total) if offered by their plan. The combined employee-plus-employer Section 415(c) cap rises to $75,000 under age 50.</p></details>
+<details class="p-4 rounded-2xl bg-stone-50 border border-stone-200"><summary class="font-display font-bold text-sm sm:text-base text-charcoal cursor-pointer">Who is subject to the mandatory Roth 401(k) catch-up rule in 2027?</summary><p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2.5">Under SECURE 2.0 Section 603 as indexed in IRS Notice 2026-66, employees age 50 or older whose prior-year (2026) FICA wages from their current employer (Form W-2, Box 3) exceeded $155,000 must direct all 2027 catch-up contributions ($8,500 regular or $11,750 super catch-up) into a designated Roth 401(k) account. Base deferrals up to $25,500 can still be pre-tax Traditional, and workers earning $155,000 or less in 2026 retain full pre-tax catch-up flexibility.</p></details>
+<details class="p-4 rounded-2xl bg-stone-50 border border-stone-200"><summary class="font-display font-bold text-sm sm:text-base text-charcoal cursor-pointer">Why does Roth 401(k) beat Traditional 401(k) when current and retirement tax rates are identical?</summary><p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2.5">Under identical paycheck out-of-pocket spending, equal tax rates produce an exact mathematical tie. However, for high savers maxing out the $25,500 statutory cap, $25,500 of after-tax Roth contributions carries the same purchasing power as $33,553 of pre-tax Traditional contributions at a 24% marginal rate. Because a Traditional maxer must invest their $6,120/year tax savings in a taxable brokerage account subject to 15% long-term capital gains tax, Roth pulls ahead by $21,394 over 20 years at a flat 24% rate—lowering Roth's true break-even withdrawal rate to 22.1%.</p></details>
+<details class="p-4 rounded-2xl bg-stone-50 border border-stone-200"><summary class="font-display font-bold text-sm sm:text-base text-charcoal cursor-pointer">Should I split my 2027 401(k) contributions between Traditional and Roth?</summary><p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2.5">Yes—a deliberate tax-diversification split works especially well in the 22% and 24% federal brackets. Remember that employer matching dollars are typically pre-tax (unless you elect vested Roth matching under SECURE 2.0), and Traditional withdrawals in retirement fill up your 0% standard deduction ($16,600 Single / $33,200 Married Filing Jointly in 2027) plus the 10% and 12% brackets first. Combining pre-tax 401(k) deductions during peak earning years with Roth IRA or partial Roth 401(k) savings gives you complete bracket control in retirement.</p></details></div>
+</section>
+<section class="space-y-3 pt-4 border-t border-stone-200">
+<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal">Continue Exploring</h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<a class="p-4 rounded-2xl bg-stone-50 hover:bg-orange-50 border border-stone-200 hover:border-orange-300 transition block no-underline" href="/fire-retirement-4-percent-safe-withdrawal-guide.html"><span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Retirement Math</span><div class="font-display font-bold text-sm text-charcoal mt-1">FIRE 4% Safe Withdrawal Guide</div></a>
+<a class="p-4 rounded-2xl bg-stone-50 hover:bg-orange-50 border border-stone-200 hover:border-orange-300 transition block no-underline" href="/capital-gains-tax-short-term-vs-long-term-guide-2026.html"><span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Investment Tax</span><div class="font-display font-bold text-sm text-charcoal mt-1">Short-Term vs. Long-Term Capital Gains</div></a>
+<a class="p-4 rounded-2xl bg-stone-50 hover:bg-orange-50 border border-stone-200 hover:border-orange-300 transition block no-underline" href="/compound-interest-wealth-building-guide.html"><span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Compounding</span><div class="font-display font-bold text-sm text-charcoal mt-1">Compound Interest Wealth Calculator</div></a>
+</div>
+</section>
+</article>
+</main>
+<script>
+    function calcGuideWidget() {
+      var p = parseFloat(document.getElementById('g-in-1').value) || 0;
+      var rAnn = parseFloat(document.getElementById('g-in-2').value) || 0;
+      var yrs = parseFloat(document.getElementById('g-in-3').value) || 1;
+      var r = (rAnn / 100) / 12;
+      var n = Math.max(1, Math.round(yrs * 12));
+      var emi = r > 0 ? (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : (p / n);
+      var tot = emi * n;
+      var intr = tot - p;
+      document.getElementById('g-out-1').textContent = '$' + emi.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('g-out-2').textContent = '$' + intr.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('g-out-3').textContent = '$' + tot.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+  </script>
+<footer class="bg-white border-t border-stone-200 mt-16 text-stone-600 text-xs sm:text-sm">
+<div class="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-terracotta text-white font-display font-extrabold text-base flex items-center justify-center">W</div>
+<span class="font-display font-extrabold text-lg text-charcoal">WorkFlowora.com</span>
+</div>
+<p class="text-xs text-stone-500 leading-relaxed">
+          27 free browser-based financial, business, SaaS, and productivity calculators paired with 27 in-depth mathematical guides. 100% client-side privacy.
+        </p>
+</div>
+<div>
+<div class="font-bold text-charcoal uppercase text-xs tracking-wider mb-3">Popular Calculators</div>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-terracotta" href="/?tool=loan">Loan &amp; Mortgage EMI Calculator</a></li>
+<li><a class="hover:text-terracotta" href="/?tool=compound">Compound Interest Calculator</a></li>
+<li><a class="hover:text-terracotta" href="/?tool=cacltv">SaaS LTV:CAC &amp; Payback Calculator</a></li>
+<li><a class="hover:text-terracotta" href="/?tool=margin">Profit Margin &amp; Break-Even ROAS</a></li>
+<li><a class="hover:text-terracotta" href="/?tool=salary">Salary to Hourly &amp; 50/30/20 Planner</a></li>
+</ul>
+</div>
+<div>
+<div class="font-bold text-charcoal uppercase text-xs tracking-wider mb-3">Top Pillar Guides</div>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-terracotta" href="/loan-emi-calculation-guide.html">Loan EMI &amp; Amortization Guide</a></li>
+<li><a class="hover:text-terracotta" href="/credit-card-minimum-payment-interest-trap-guide.html">Credit Card Minimum Payment Trap</a></li>
+<li><a class="hover:text-terracotta" href="/customer-acquisition-cost-cac-ltv-guide.html">SaaS LTV:CAC 3:1 Golden Ratio</a></li>
+<li><a class="hover:text-terracotta" href="/reading-speed-wpm-speaking-time-guide.html">Reading Speed &amp; Speech WPM Chart</a></li>
+<li><a class="hover:text-terracotta" href="/us-self-employment-1099-quarterly-tax-guide-2026.html">US 1099 Self-Employment Tax Guide</a></li>
+</ul>
+</div>
+<div>
+<div class="font-bold text-charcoal uppercase text-xs tracking-wider mb-3">Company &amp; Legal</div>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-terracotta" href="/about-us.html">About WorkFlowora</a></li>
+<li><a class="hover:text-terracotta" href="/contact-us.html">Contact &amp; Support</a></li>
+<li><a class="hover:text-terracotta" href="/privacy-policy.html">Privacy Policy &amp; Cookies</a></li>
+<li><a class="hover:text-terracotta" href="/terms-and-conditions.html">Terms &amp; Conditions</a></li>
+<li><a class="hover:text-terracotta" href="/free-templates-vault.html">Free Templates &amp; CSV Vault</a></li><li><a class="hover:text-terracotta" href="/financial-glossary.html">Formula Glossary (24 Terms)</a></li><li><a class="hover:text-terracotta" href="/editorial-policy.html">Editorial &amp; Verification Policy</a></li><li><a class="hover:text-terracotta" href="/disclaimer.html">Financial &amp; Legal Disclaimer</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-stone-200 py-6 text-center text-xs text-stone-500">
+      © 2026 WorkFlowora (www.workflowora.com). All rights reserved. Built for fast, accurate browser-side calculation.
+    </div>
+</footer>
+<script>
+    function syncDarkBtn() {
+      var btn = document.getElementById('dark-mode-btn');
+      if (!btn) return;
+      var isDark = document.documentElement.classList.contains('dark-mode');
+      btn.innerHTML = isDark ? '&#9728;&#65039; Light' : '&#127769; Dark';
+    }
+    function toggleDarkMode() {
+      var isDark = document.documentElement.classList.toggle('dark-mode');
+      try { localStorage.setItem('wf_dark_mode', isDark ? '1' : '0'); } catch (e) {}
+      syncDarkBtn();
+    }
+    var SUB_UI_I18N = {
+      en: { tag: 'Free Online Calculators & Smart Work Tools', tools: 'All Tools (27)', guides: 'Guides (27)', global: 'Global Tax', req: '💡 Request Tool', about: 'About', contact: 'Contact', cta: 'All 27 Tools \u2192' },
+      de: { tag: 'Kostenlose Online-Rechner & Smarte Business-Tools', tools: 'Tools (27)', guides: 'Guides (27)', global: 'Steuern', req: '💡 Tool wünschen', about: 'Über uns', contact: 'Kontakt', cta: 'Alle 27 Tools \u2192' },
+      fr: { tag: 'Calculateurs en Ligne Gratuits & Outils Pro', tools: 'Outils (27)', guides: 'Guides (27)', global: 'Fiscalité', req: '💡 Suggérer', about: 'À Propos', contact: 'Contact', cta: 'Les 27 Outils \u2192' },
+      es: { tag: 'Calculadoras Online Gratis y Herramientas', tools: 'Herramientas (27)', guides: 'Guías (27)', global: 'Impuestos', req: '💡 Sugerir', about: 'Nosotros', contact: 'Contacto', cta: '27 Herramientas \u2192' },
+      ja: { tag: '無料の金融・ビジネス計算ツール＆実践ガイド', tools: '全ツール (27)', guides: 'ガイド (27)', global: '世界税制', req: '💡 リクエスト', about: '運営情報', contact: 'お問い合わせ', cta: '全32ツール \u2192' },
+      pt: { tag: 'Calculadoras Online Gratuitas e Ferramentas', tools: 'Ferramentas (27)', guides: 'Guias (27)', global: 'Impostos', req: '💡 Sugerir', about: 'Sobre', contact: 'Contato', cta: '27 Ferramentas \u2192' }
+    };
+    function setSubpageLanguage(lang) {
+      if (!SUB_UI_I18N[lang]) lang = 'en';
+      var u = SUB_UI_I18N[lang];
+      var sel = document.getElementById('global-lang-select');
+      if (sel && sel.value !== lang) sel.value = lang;
+      var ids = { 'sub-brand-tag': u.tag, 'sub-nav-tools': u.tools, 'sub-nav-guides': u.guides, 'sub-nav-global': u.global, 'sub-nav-request': u.req, 'sub-nav-about': u.about, 'sub-nav-contact': u.contact, 'sub-nav-cta': u.cta };
+      for (var k in ids) { var el = document.getElementById(k); if (el) el.textContent = ids[k]; }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      syncDarkBtn();
+      var sel = document.getElementById('global-lang-select');
+      if (sel) sel.value = 'en';
+      setSubpageLanguage('en');
+    });
+  </script>
+<!-- Lightweight GDPR / AdSense Cookie Transparency Banner -->
+<div aria-label="Cookie preferences" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 clean-card p-4 bg-white border border-stone-300 shadow-xl hidden no-print" id="wf-cookie-banner" role="dialog">
+<p class="text-xs text-stone-700 leading-relaxed">
+<strong>Privacy &amp; Cookies:</strong> All WorkFlowora calculators run 100% locally in your browser. We use essential storage for theme/language preferences and Google AdSense / Tag Manager cookies to keep this site free. See our <a class="text-terracottaDark underline font-semibold" href="/privacy-policy.html">Privacy Policy</a>.
+  </p>
+<div class="flex items-center gap-2 mt-3">
+<button class="btn-coral px-3.5 py-1.5 text-xs" onclick="wfSetCookieConsent('accepted')" type="button">Accept All</button>
+<button class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-bold text-charcoal" onclick="wfSetCookieConsent('essential')" type="button">Essential Only</button>
+</div>
+</div>
+<script>
+(function(){
+  try {
+    if (!localStorage.getItem('wf_cookie_consent')) {
+      var b = document.getElementById('wf-cookie-banner');
+      if (b) b.classList.remove('hidden');
+    }
+  } catch(e){}
+  window.wfSetCookieConsent = function(choice){
+    try { localStorage.setItem('wf_cookie_consent', choice); } catch(e){}
+    var b = document.getElementById('wf-cookie-banner');
+    if (b) b.classList.add('hidden');
+  };
+})();
+</script>
+<script defer="" src="/assets/js/wf-calc-embed.js"></script><script>
+function wfHandleKitSubmit(form) {
+  var input = form.querySelector('input[name="email_address"]');
+  var status = form.parentElement.querySelector('.wf-nl-status');
+  var email = input ? input.value.trim() : '';
+  if (status) {
+    status.textContent = 'Success! Check your inbox (' + email + ') to confirm your Workflow Pulse subscription.';
+    status.classList.remove('hidden');
+  }
+  setTimeout(function() { if (input) input.value = ''; }, 300);
+}
+</script></body>
+</html>
