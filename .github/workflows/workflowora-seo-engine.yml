@@ -1,0 +1,52 @@
+name: WorkFlowora Autonomous SEO Engine
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'sitemap.xml'
+  schedule:
+    # Weekly health & internal-link audit every Monday at 06:00 UTC (12:00 PM Dhaka)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      ping_all_urls:
+        description: 'Ping ALL indexable URLs to IndexNow (set true for initial full sync)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  seo-audit-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run WorkFlowora SEO Guardrail, Smart Sitemap & IndexNow
+        env:
+          PING_ALL_URLS: ${{ github.event.inputs.ping_all_urls == 'true' && '1' || '0' }}
+          FAIL_ON_ERROR: '1'
+        run: python3 scripts/seo_engine.py .
+
+      - name: Commit updated sitemap.xml (if changed)
+        run: |
+          if [ -n "$(git status --porcelain sitemap.xml)" ]; then
+            git config user.name "WorkFlowora SEO Bot"
+            git config user.email "seo-bot@workflowora.com"
+            git add sitemap.xml
+            git commit -m "chore(seo): update git-verified sitemap.xml [skip ci]"
+            git push
+          else
+            echo "sitemap.xml is already up to date."
+          fi
