@@ -45,3 +45,5 @@
 - [WorkFlowora Stock — Commercial Motion Videos & Image Bundles](https://stock.workflowora.com)
 - [Debt Avalanche vs. Debt Snowball (2026): Real Interest Math & Payoff Simulator](https://www.workflowora.com/debt-avalanche-vs-snowball-real-interest-math-2026.html)
 - [Roth 401(k) vs. Traditional 401(k) (2027): Tax-Bracket Break-Even Simulator & IRS Limit Guide](https://www.workflowora.com/roth-vs-traditional-401k-tax-bracket-guide-2027.html)
+
+- [Overtime & Time-and-a-Half Pay Calculator (2027)](https://www.workflowora.com/overtime-time-and-a-half-pay-calculator-guide-2027.html): Interactive 1.5x time-and-a-half, 2.0x double-time, FLSA blended regular rate, and take-home paycheck calculator with 2027 federal and state overtime rules.
