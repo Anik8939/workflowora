@@ -316,3 +316,142 @@ html.dark-mode .cat-pill-inactive:hover {
   border-color: rgba(217, 130, 84, 0.55) !important;
   color: #F4F4F6 !important;
 }
+
+/* ==========================================================================
+   WorkFlowora Studio — Executive 1-Page Print / Save-as-PDF Stylesheet
+   ========================================================================== */
+@page {
+  size: auto;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  /* Hide all site navigation, toolbars, footers, ads, cookie banners & toasts */
+  .no-print,
+  header,
+  nav,
+  footer,
+  .wf-cookie-banner,
+  #wf-cookie-banner,
+  #wf-newsletter-box,
+  #wf-action-toast,
+  #wf-embed-toast,
+  ins.adsbygoogle,
+  .adsbygoogle {
+    display: none !important;
+  }
+
+  /* Force crisp white paper + dark ink even when user is in Dark Mode */
+  html,
+  html.dark-mode,
+  body,
+  html.dark-mode body {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  main,
+  #view-tool,
+  #wf-active-workspace-mount {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Strip heavy shadows & excess spacing on workspace cards */
+  .tool-workspace,
+  [id^="workspace-"],
+  .clean-card,
+  .atelier-card {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+    box-shadow: none !important;
+    border: 1px solid #D6D3D1 !important;
+    border-radius: 12px !important;
+    padding: 16px 18px !important;
+    margin: 0 !important;
+  }
+
+  /* Keep Inputs (left) and Results (right) side-by-side so report fits on 1 page */
+  [id^="workspace-"] > .grid,
+  [id^="workspace-"] .lg\:grid-cols-2,
+  [id^="workspace-"] .md\:grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  /* Tighten vertical spacing for compact 1-page executive summary */
+  [id^="workspace-"] h2 {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    margin-top: 4px !important;
+    color: #141413 !important;
+  }
+
+  [id^="workspace-"] p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #57534E !important;
+  }
+
+  [id^="workspace-"] input,
+  [id^="workspace-"] select,
+  [id^="workspace-"] textarea {
+    background: #FAF9F6 !important;
+    color: #141413 !important;
+    border: 1px solid #D6D3D1 !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+  }
+
+  /* Prevent metric cards or table rows from ever splitting across page breaks */
+  [id^="ws-out-"] > div,
+  [id^="ws-out-"] .rounded-2xl,
+  [id^="ws-out-"] .rounded-xl,
+  table,
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Preserve subtle accent tint on hero result card in print */
+  [id^="ws-out-"] .bg-orange-50 {
+    background: #FFF7ED !important;
+    border: 1px solid #FDBA74 !important;
+  }
+
+  [id^="ws-out-"] .bg-white,
+  [id^="workspace-"] .bg-stone-50 {
+    background: #FAF9F6 !important;
+    border-color: #E7E5E4 !important;
+  }
+
+  [id^="ws-out-"] .text-terracottaDark {
+    color: #9A3412 !important;
+  }
+
+  [id^="ws-out-"] .text-charcoal {
+    color: #141413 !important;
+  }
+
+  /* Add clean WorkFlowora Studio attribution footer inside printed report */
+  [id^="workspace-"]::after {
+    content: "Generated 100% free at WorkFlowora Studio — https://www.workflowora.com";
+    display: block;
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #E7E5E4;
+    font-size: 10px;
+    font-weight: 600;
+    color: #78716C;
+    text-align: right;
+  }
+}
