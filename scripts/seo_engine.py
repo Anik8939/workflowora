@@ -44,6 +44,12 @@ HUB_PAGES = {
     "free-templates-vault.html",
 }
 EXCLUDED_HTML = {"404.html"}
+VERIFICATION_PREFIXES = ("pinterest-", "google", "yandex_", "baidu_verify_", "nortonsw_")
+
+
+def is_verification_html(filename: str) -> bool:
+    low = filename.lower()
+    return low.endswith(".html") and any(low.startswith(pref) for pref in VERIFICATION_PREFIXES)
 
 
 class PageSEOParser(HTMLParser):
@@ -148,7 +154,7 @@ def get_changed_html_files(repo_root: Path) -> list[str]:
         changed = []
         for line in out.splitlines():
             line = line.strip()
-            if line.endswith(".html") and "/" not in line and line not in EXCLUDED_HTML:
+            if line.endswith(".html") and "/" not in line and line not in EXCLUDED_HTML and not is_verification_html(line):
                 if (repo_root / line).exists():
                     changed.append(line)
         return changed
@@ -283,6 +289,8 @@ def audit_site(repo_root: Path):
     schema_types_by_page = {}
 
     for fname in all_html:
+        if is_verification_html(fname):
+            continue
         raw = (repo_root / fname).read_text(encoding="utf-8", errors="replace")
         parser = PageSEOParser()
         parser.feed(raw)
