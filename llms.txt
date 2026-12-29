@@ -10,7 +10,7 @@
 - [About WorkFlowora](https://www.workflowora.com/about-us.html)
 
 ## 27 Original Methodology Guides (Each With Live Embedded Calculator)
-- [50 31 20 Budget Rule Monthly Salary Guide](https://www.workflowora.com/50-30-20-budget-rule-monthly-salary-guide.html)
+- [50 34 20 Budget Rule Monthly Salary Guide](https://www.workflowora.com/50-30-20-budget-rule-monthly-salary-guide.html)
 - [Apr Vs Apy Interest Rate Difference Guide](https://www.workflowora.com/apr-vs-apy-interest-rate-difference-guide.html)
 - [Break Even Roas Formula Calculator Guide](https://www.workflowora.com/break-even-roas-formula-calculator-guide.html)
 - [Capital Gains Tax Short Term Vs Long Term Guide 2026](https://www.workflowora.com/capital-gains-tax-short-term-vs-long-term-guide-2026.html)
@@ -49,3 +49,9 @@
 - [Overtime & Time-and-a-Half Pay Calculator (2027)](https://www.workflowora.com/overtime-time-and-a-half-pay-calculator-guide-2027.html): Interactive 1.5x time-and-a-half, 2.0x double-time, FLSA blended regular rate, and take-home paycheck calculator with 2027 federal and state overtime rules.
 
 - [DPI to Pixels & Print Size Calculator (2027)](https://www.workflowora.com/dpi-to-pixels-print-size-calculator-guide-2027.html): Two-way print size (in/cm/mm) to 300 DPI pixel canvas and bleed calculator with CMYK file-size estimates and viewing distance guide.
+
+- [Timesheet & Hours Worked Calculator (2027)](https://www.workflowora.com/timesheet-hours-worked-calculator-guide-2027.html)
+
+- [Aspect Ratio & Social Media Image Size Calculator (2027)](https://www.workflowora.com/aspect-ratio-social-media-image-size-calculator-2027.html)
+
+- [Working Days & 2 Weeks Notice Date Calculator (2027)](https://www.workflowora.com/working-days-two-weeks-notice-date-calculator-2027.html)
